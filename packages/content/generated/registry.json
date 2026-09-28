@@ -1,0 +1,3225 @@
+[
+  {
+    "slug": "button",
+    "name": "Button",
+    "summary": "Triggers an immediate action or confirms a decision.",
+    "category": "Actions",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Button } from \"@dopamine2.0/ui\";",
+    "storyId": "components-button--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=4021-1652&t=2b3pGoo58LPx32e2-4",
+    "prompts": [
+      "button",
+      "primary button",
+      "cta button",
+      "submit button",
+      "action button"
+    ],
+    "variants": [
+      "Fill",
+      "Outline",
+      "Ghost",
+      "Text with icon",
+      "Underline"
+    ],
+    "sizes": [
+      "Medium",
+      "Large"
+    ],
+    "states": [
+      "Primary",
+      "Secondary",
+      "Inverse",
+      "Disabled",
+      "Loading"
+    ],
+    "usage": {
+      "do": [
+        "Use one primary action per decision area.",
+        "Use verbs that describe the action’s outcome.",
+        "Keep destructive actions visually and spatially distinct."
+      ],
+      "dont": [
+        "Use a button for navigation when a link is semantically correct.",
+        "Use disabled styling to hide permission or validation problems.",
+        "Place several primary buttons next to each other."
+      ]
+    },
+    "accessibility": [
+      "Uses the native button element and inherits its keyboard behavior.",
+      "Uses the Figma medium and large size contracts.",
+      "Shows a token-backed focus ring only for keyboard focus.",
+      "Loading sets aria-busy and prevents duplicate activation."
+    ],
+    "contentGuidance": [
+      "Lead with a clear verb: Save changes, Add patient, Continue.",
+      "Prefer one to three words; keep labels below 32 characters.",
+      "Avoid vague labels such as Click here, Yes, or Submit when a clearer outcome exists."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"Fill\" | \"Outline\" | \"Ghost\"",
+        "required": false,
+        "default": "Fill",
+        "description": "Figma visual container treatment."
+      },
+      {
+        "name": "htmlType",
+        "type": "\"button\" | \"reset\" | \"submit\"",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"Medium\" | \"Large\"",
+        "required": false,
+        "default": "Large",
+        "description": "Figma size variant."
+      },
+      {
+        "name": "state",
+        "type": "\"Primary\" | \"Secondary\" | \"Inverse\" | \"Disabled\"",
+        "required": false,
+        "default": "Primary",
+        "description": "Figma state variant."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Shows progress and prevents activation."
+      },
+      {
+        "name": "leadingIcon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "trailingIcon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "style",
+        "type": "Text Only | Icon + Text | Text + Icon | Underline",
+        "required": false,
+        "default": "Text Only",
+        "description": "Figma content construct."
+      }
+    ]
+  },
+  {
+    "slug": "stepper",
+    "name": "Stepper",
+    "summary": "Adds, reduces, and displays an item quantity.",
+    "category": "Actions",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Stepper } from \"@dopamine2.0/ui\";",
+    "storyId": "components-stepper--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=4023-1475&t=2b3pGoo58LPx32e2-4",
+    "prompts": [
+      "stepper",
+      "quantity stepper",
+      "quantity selector",
+      "add to cart quantity",
+      "increment decrement control"
+    ],
+    "variants": [
+      "Filled",
+      "Outline"
+    ],
+    "sizes": [
+      "Medium",
+      "Large"
+    ],
+    "states": [
+      "Add",
+      "Added number",
+      "Out of stock"
+    ],
+    "usage": {
+      "do": [
+        "Use for a bounded item quantity."
+      ],
+      "dont": [
+        "Use for an unbounded numeric input."
+      ]
+    },
+    "accessibility": [
+      "Uses labelled native buttons.",
+      "Announces quantity changes through a live output."
+    ],
+    "contentGuidance": [
+      "Use the supplied Add and Out of stock labels."
+    ],
+    "props": [
+      {
+        "name": "quantity",
+        "type": "number",
+        "required": true,
+        "default": "—",
+        "description": "Current item quantity."
+      },
+      {
+        "name": "onQuantityChange",
+        "type": "(quantity: number) => void",
+        "required": true,
+        "default": "—",
+        "description": "Receives quantity changes."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "outOfStock",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Disables quantity actions."
+      },
+      {
+        "name": "size",
+        "type": "\"Medium\" | \"Large\"",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "state",
+        "type": "\"Add\" | \"Added- Text\" | \"Added- Number\"",
+        "required": false,
+        "default": "derived from quantity",
+        "description": "Figma state variant."
+      },
+      {
+        "name": "type",
+        "type": "\"Filled\" | \"Outline\"",
+        "required": false,
+        "default": "Filled",
+        "description": "Figma visual variant."
+      },
+      {
+        "name": "addIcon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "addedTextIcon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "disabledAddIcon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "disabledAddedTextIcon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "decrementIcon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "incrementIcon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "helperText",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "slug": "page-header",
+    "name": "PageHeader",
+    "summary": "A 360px mobile header for location, navigation, and Family Hub contexts.",
+    "category": "Navigation",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { PageHeader } from \"@dopamine2.0/ui\";",
+    "storyId": "components-page-header--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6391-533&t=2b3pGoo58LPx32e2-4",
+    "prompts": [
+      "page header",
+      "app bar",
+      "top bar",
+      "screen header",
+      "navigation header",
+      "location header"
+    ],
+    "variants": [
+      "Floating",
+      "Location",
+      "Cart",
+      "Dropdown",
+      "HIH",
+      "FamilyHub"
+    ],
+    "sizes": [
+      "360px mobile width"
+    ],
+    "states": [
+      "Solid",
+      "Transparent",
+      "Black heading",
+      "No heading",
+      "You",
+      "Family"
+    ],
+    "usage": {
+      "do": [
+        "Use Floating or Location on the homepage.",
+        "Use Dropdown for transient pages.",
+        "Use the transparent Dropdown over a non-white surface."
+      ],
+      "dont": [
+        "Do not use this desktop-first or beyond its 360px mobile contract.",
+        "Do not replace the supplied icon assets with arbitrary glyphs."
+      ]
+    },
+    "accessibility": [
+      "All actions are labelled native buttons.",
+      "The Family Hub selector exposes tab semantics.",
+      "Keyboard focus uses the Dopamine focus-ring token."
+    ],
+    "contentGuidance": [
+      "Keep the heading brief and the subtitle to a single line.",
+      "Use concise location names and truncate long location detail naturally."
+    ],
+    "props": [
+      {
+        "name": "usage",
+        "type": "\"Floating\" | \"Location\" | \"Cart\" | \"Dropdown\" | \"HIH\" | \"FamilyHub\"",
+        "required": false,
+        "default": "Floating",
+        "description": "Figma header composition."
+      },
+      {
+        "name": "type",
+        "type": "\"Solid\" | \"Transparent\"",
+        "required": false,
+        "default": "Transparent",
+        "description": "Surface treatment used by Location."
+      },
+      {
+        "name": "textColour",
+        "type": "\"Black\" | \"No heading\"",
+        "required": false,
+        "default": "Black",
+        "description": "Shows or removes the Family Hub heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "locationName",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "locationDetail",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "cartCount",
+        "type": "number",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "activeTab",
+        "type": "\"You\" | \"Family\"",
+        "required": false,
+        "default": "You",
+        "description": "Current Family Hub tab."
+      },
+      {
+        "name": "onBack",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onLocationClick",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onProfileClick",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onCartClick",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onSearchClick",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onMoreClick",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onUploadClick",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onTabChange",
+        "type": "(tab: PageHeaderTab) => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "slug": "floating-action-button",
+    "name": "FloatingActionButton",
+    "summary": "A compact action control for add and added states.",
+    "category": "Actions",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { FloatingActionButton } from \"@dopamine2.0/ui\";",
+    "storyId": "components-floating-action-button--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=4023-2838&t=2b3pGoo58LPx32e2-4",
+    "prompts": [
+      "floating action button",
+      "fab",
+      "add button",
+      "floating add button",
+      "quick action button"
+    ],
+    "variants": [
+      "Add",
+      "Added",
+      "FAB",
+      "Special button"
+    ],
+    "sizes": [
+      "32px action",
+      "40px FAB",
+      "56px labelled action"
+    ],
+    "states": [
+      "Default",
+      "Single added",
+      "Disabled"
+    ],
+    "usage": {
+      "do": [
+        "Use a concise accessible label for icon-only actions."
+      ],
+      "dont": [
+        "Use icon-only actions when the action is ambiguous."
+      ]
+    },
+    "accessibility": [
+      "Provides an accessible name for icon-only variants.",
+      "Uses a native button and visible focus state."
+    ],
+    "contentGuidance": [
+      "Keep the optional label short and action-oriented."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"FAB\" | \"Special button\" | \"Added\" | \"Add\"",
+        "required": false,
+        "default": "Add",
+        "description": "Figma component variant."
+      },
+      {
+        "name": "state",
+        "type": "\"Default\" | \"Disable\" | \"Single Added\"",
+        "required": false,
+        "default": "Default",
+        "description": "Figma state variant."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "default": "variant label",
+        "description": "Accessible or visible action label."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "+",
+        "description": "Optional action icon."
+      }
+    ]
+  },
+  {
+    "slug": "suggestion-chip",
+    "name": "SuggestionChip",
+    "summary": "A compact choice, filter, or timestamp control with a clear selected and disabled state.",
+    "category": "Selection",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { SuggestionChip } from \"@dopamine2.0/ui\";",
+    "storyId": "components-suggestion-chip--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6353-389&t=2b3pGoo58LPx32e2-4",
+    "prompts": [
+      "suggestion chip",
+      "chip",
+      "filter chip",
+      "quick reply chip",
+      "tag chip"
+    ],
+    "variants": [
+      "Primary",
+      "Default",
+      "disable",
+      "disable+select",
+      "default timestamp",
+      "selected timestamp"
+    ],
+    "sizes": [
+      "Default (108 × 32px)",
+      "small (99 × 28px)",
+      "Timestamp (56 × 76px)"
+    ],
+    "states": [
+      "Primary",
+      "Default",
+      "Disabled",
+      "Disabled selected",
+      "Timestamp selected"
+    ],
+    "usage": {
+      "do": [
+        "Use a concise label that names a category, filter, or option.",
+        "Use timestamp chips only for date selection."
+      ],
+      "dont": [
+        "Do not use a suggestion chip for a primary page action.",
+        "Do not use the selected treatment when the option cannot be changed."
+      ]
+    },
+    "accessibility": [
+      "Uses a native button with a visible keyboard focus ring.",
+      "Disabled variants set the native disabled state.",
+      "Timestamp chips expose their selection through aria-pressed."
+    ],
+    "contentGuidance": [
+      "Keep standard labels to one short phrase.",
+      "Use a single digit counter where possible.",
+      "Keep day, date, and month abbreviations consistent across a date group."
+    ],
+    "props": [
+      {
+        "name": "counter",
+        "type": "number",
+        "required": false,
+        "default": "1",
+        "description": "Standard-chip counter value."
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "day",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "month",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "showLeadingIcon",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "Shows the Figma left-arrow asset."
+      },
+      {
+        "name": "showTrailingCounter",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "Shows the 16px counter on standard chips."
+      },
+      {
+        "name": "size",
+        "type": "\"Default\" | \"small\" | \"Timestamp\"",
+        "required": false,
+        "default": "Default",
+        "description": "Figma size variant."
+      },
+      {
+        "name": "state",
+        "type": "\"Default\" | \"Primary\" | \"disable\" | \"disable+select\" | \"default\" | \"selected\"",
+        "required": false,
+        "default": "Primary",
+        "description": "Figma state variant."
+      }
+    ]
+  },
+  {
+    "slug": "input-field",
+    "name": "InputField",
+    "summary": "A labelled text field with a trailing action (APPLY or icon), plus 4- and 6-digit OTP inputs.",
+    "category": "Forms",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { InputField } from \"@dopamine2.0/ui\";",
+    "storyId": "components-input-field--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6586-1340",
+    "prompts": [
+      "input field",
+      "text field with apply button",
+      "text input with cta",
+      "otp input",
+      "4 digit otp",
+      "6 digit otp",
+      "coupon code field"
+    ],
+    "variants": [
+      "Field with CTA text",
+      "Field with CTA logo",
+      "4 digit OTP",
+      "6 digit OTP"
+    ],
+    "sizes": [
+      "Single (328px wide)"
+    ],
+    "states": [
+      "Default",
+      "Typing",
+      "Error",
+      "Success",
+      "Disable"
+    ],
+    "usage": {
+      "do": [
+        "Reserve the helper line for errors so layout does not shift.",
+        "Turn the CTA coral only once the field is engaged."
+      ],
+      "dont": [
+        "Do not use for multi-line entry — use a textarea.",
+        "Do not signal state with border colour alone."
+      ]
+    },
+    "accessibility": [
+      "Uses a real input with an associated label.",
+      "Error state exposes aria-invalid and describes the helper text.",
+      "OTP renders a labelled group of single-character inputs."
+    ],
+    "contentGuidance": [
+      "Keep labels in sentence case.",
+      "Error messages state what to fix, not just “invalid”."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"Field with CTA text\" | \"Field with CTA logo\" | \"4 digit OTP\" | \"6 digit OTP\"",
+        "required": false,
+        "default": "Field with CTA text",
+        "description": "Figma type variant."
+      },
+      {
+        "name": "state",
+        "type": "\"default\" | \"typing\" | \"error\" | \"success\" | \"disable\"",
+        "required": false,
+        "default": "default",
+        "description": "Figma state variant."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Floating label."
+      },
+      {
+        "name": "helperText",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": "Helper / error line."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "required": false,
+        "default": "APPLY",
+        "description": "Trailing text CTA."
+      },
+      {
+        "name": "ctaIcon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onCtaClick",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "digits",
+        "type": "string[]",
+        "required": false,
+        "default": "—",
+        "description": "OTP only — per-cell characters. Length is clamped to the type's cell count."
+      }
+    ]
+  },
+  {
+    "slug": "toggle",
+    "name": "Toggle",
+    "summary": "A binary on/off switch for an immediate, self-applying setting.",
+    "category": "Forms",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Toggle } from \"@dopamine2.0/ui\";",
+    "storyId": "components-toggle--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6356-403",
+    "prompts": [
+      "toggle",
+      "switch",
+      "on off toggle",
+      "settings switch",
+      "enable disable toggle"
+    ],
+    "variants": [
+      "Default",
+      "Selected",
+      "Disabled",
+      "Disabled+selected"
+    ],
+    "sizes": [
+      "Single (40 × 24px)"
+    ],
+    "states": [
+      "Default",
+      "Selected",
+      "Disabled",
+      "Disabled selected"
+    ],
+    "usage": {
+      "do": [
+        "Apply the change immediately on toggle.",
+        "Pair with a label describing the setting."
+      ],
+      "dont": [
+        "Do not use where a Save/Cancel step is expected.",
+        "Do not rely on colour alone — thumb position also encodes state."
+      ]
+    },
+    "accessibility": [
+      "Renders role=switch with aria-checked.",
+      "Needs an accessible name via label.",
+      "Disabled sets the native disabled attribute."
+    ],
+    "contentGuidance": [
+      "Label the setting, not the action (“Notifications”, not “Turn on”)."
+    ],
+    "props": [
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "On/off state (controlled)."
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "required": false,
+        "default": "—",
+        "description": "Change handler."
+      },
+      {
+        "name": "state",
+        "type": "\"disabled\" | \"Default\" | \"selected\" | \"disabled+selected\"",
+        "required": false,
+        "default": "Default",
+        "description": "Convenience for galleries — sets checked/disabled from a single Figma state. Overrides checked/disabled."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Accessible name (required — a bare switch has no visible label)."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Disables the switch."
+      }
+    ]
+  },
+  {
+    "slug": "checkbox",
+    "name": "Checkbox",
+    "summary": "A square on/off control with a checkmark, for multi-select or single opt-ins. Normal and Small.",
+    "category": "Forms",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Checkbox } from \"@dopamine2.0/ui\";",
+    "storyId": "components-checkbox--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6586-1536",
+    "prompts": [
+      "checkbox",
+      "check box",
+      "accept terms checkbox",
+      "multi select option",
+      "tick box"
+    ],
+    "variants": [
+      "Default",
+      "Selected",
+      "Disable",
+      "Disabled selected"
+    ],
+    "sizes": [
+      "Normal (24px)",
+      "Small (20px)"
+    ],
+    "states": [
+      "Default",
+      "Selected",
+      "Disable",
+      "Disabled selected"
+    ],
+    "usage": {
+      "do": [
+        "Use for independent multi-select; each box toggles on its own.",
+        "Keep disabled+selected grey."
+      ],
+      "dont": [
+        "Do not use where exactly one option must be chosen — that is Radio."
+      ]
+    },
+    "accessibility": [
+      "Renders role=checkbox with aria-checked.",
+      "Needs an accessible name.",
+      "Space toggles the box."
+    ],
+    "contentGuidance": [
+      "Pair with a clear label describing the option."
+    ],
+    "props": [
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Checked state (controlled)."
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "\"Normal\" | \"Small\"",
+        "required": false,
+        "default": "Normal",
+        "description": "Figma size variant."
+      },
+      {
+        "name": "state",
+        "type": "\"Default\" | \"Selected\" | \"Disable\" | \"Disabled selected\"",
+        "required": false,
+        "default": "Default",
+        "description": "Convenience for galleries — sets checked/disabled from a single Figma state. Overrides checked/disabled."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Accessible name (a bare box has no visible label)."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Disables the box."
+      }
+    ]
+  },
+  {
+    "slug": "radio",
+    "name": "Radio",
+    "summary": "A single-select control; selected shows a coral donut or a checkmark. Default and Small.",
+    "category": "Forms",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Radio } from \"@dopamine2.0/ui\";",
+    "storyId": "components-radio--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6586-1573",
+    "prompts": [
+      "radio button",
+      "radio group",
+      "single select option",
+      "choose one option"
+    ],
+    "variants": [
+      "Default",
+      "Selected",
+      "Disable",
+      "Disable+select",
+      "Select with icon",
+      "Disable+select with icon"
+    ],
+    "sizes": [
+      "Default (24px)",
+      "Small (20px)"
+    ],
+    "states": [
+      "Default",
+      "Selected",
+      "Disable",
+      "Disable+select",
+      "Select with icon",
+      "Disable+select with icon"
+    ],
+    "usage": {
+      "do": [
+        "Use inside a group where exactly one option is selectable.",
+        "Keep disabled-selected grey."
+      ],
+      "dont": [
+        "Do not use a single radio for a yes/no — use Checkbox or Toggle.",
+        "Do not mix dot and check indicators in one group."
+      ]
+    },
+    "accessibility": [
+      "Renders role=radio; single-select lives in the consuming radiogroup.",
+      "Arrow keys move selection within the group."
+    ],
+    "contentGuidance": [
+      "Keep option labels parallel in phrasing."
+    ],
+    "props": [
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Selected state (controlled)."
+      },
+      {
+        "name": "indicator",
+        "type": "\"dot\" | \"check\"",
+        "required": false,
+        "default": "dot",
+        "description": "Selected indicator: a filled dot or a checkmark."
+      },
+      {
+        "name": "size",
+        "type": "\"Default\" | \"Small\"",
+        "required": false,
+        "default": "Default",
+        "description": "Figma size variant."
+      },
+      {
+        "name": "state",
+        "type": "\"Default\" | \"Selected\" | \"Disable\" | \"Disable+select\" | \"Select with icon\" | \"Disable+select with icon\"",
+        "required": false,
+        "default": "—",
+        "description": "Convenience for galleries — maps a single Figma state to checked/disabled/indicator. Overrides those."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Disables the radio."
+      }
+    ]
+  },
+  {
+    "slug": "search-bar",
+    "name": "SearchBar",
+    "summary": "A pill search field whose contents change by state, with an optional entry button.",
+    "category": "Navigation",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { SearchBar } from \"@dopamine2.0/ui\";",
+    "storyId": "components-search-bar--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6425-2956",
+    "prompts": [
+      "search bar",
+      "search input",
+      "search field with voice",
+      "search with back button"
+    ],
+    "variants": [
+      "Bar Only",
+      "Bar with entry"
+    ],
+    "sizes": [
+      "Single (328 × 52px)"
+    ],
+    "states": [
+      "Default",
+      "selected",
+      "typing"
+    ],
+    "usage": {
+      "do": [
+        "Show the back arrow only once the bar is engaged.",
+        "Swap the trailing control by state: search → mic → clear."
+      ],
+      "dont": [
+        "Do not show mic and clear at once."
+      ]
+    },
+    "accessibility": [
+      "Wrap in role=search with a labelled input.",
+      "Every icon button needs an aria-label."
+    ],
+    "contentGuidance": [
+      "Use short, example-led placeholder hints."
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "\"Default\" | \"selected\" | \"typing\"",
+        "required": false,
+        "default": "Default",
+        "description": "Figma state variant."
+      },
+      {
+        "name": "type",
+        "type": "\"Bar Only\" | \"Bar with entry\"",
+        "required": false,
+        "default": "Bar Only",
+        "description": "Adds a trailing entry button."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Resting placeholder."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Rotating-hint text shown after \"Search for\" in the selected state."
+      },
+      {
+        "name": "onBack",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onClear",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onMic",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onEntry",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "entryIcon",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "slug": "action-bar",
+    "name": "ActionBar",
+    "summary": "A sticky bottom bar that composes Button(s) with an optional billing summary.",
+    "category": "Actions",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { ActionBar } from \"@dopamine2.0/ui\";",
+    "storyId": "components-action-bar--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6383-870",
+    "prompts": [
+      "action bar",
+      "sticky bottom bar",
+      "bottom cta bar",
+      "checkout action bar",
+      "bill summary with button"
+    ],
+    "variants": [
+      "CTA with Billing (Pharma)",
+      "CTA with Billing (Diagno)",
+      "One Button",
+      "2 Buttons",
+      "2 Buttons Vertical"
+    ],
+    "sizes": [
+      "Single (360px wide)"
+    ],
+    "states": [
+      "Layout presets (not interaction states)"
+    ],
+    "usage": {
+      "do": [
+        "Keep the primary (Fill) action visually dominant; secondary is Outline.",
+        "Stack vertically when both labels are long."
+      ],
+      "dont": [
+        "Do not place more than two buttons.",
+        "Do not recolour the composed buttons."
+      ]
+    },
+    "accessibility": [
+      "Render as a labelled region or footer.",
+      "Primary action last (right / bottom) matching Figma."
+    ],
+    "contentGuidance": [
+      "One primary action per bar; keep button labels to 1–2 words."
+    ],
+    "props": [
+      {
+        "name": "billing",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": "Optional left-side summary block (price / link / label) shown before the actions."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "default": "horizontal",
+        "description": "Stack the action buttons vertically (full-width) instead of side by side."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": "The Button(s)."
+      }
+    ]
+  },
+  {
+    "slug": "event-banner",
+    "name": "EventBanner",
+    "summary": "A promotional card with a hero image, an optional item strip, and an optional message with dots.",
+    "category": "Display",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { EventBanner } from \"@dopamine2.0/ui\";",
+    "storyId": "components-event-banner--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6453-598",
+    "prompts": [
+      "event banner",
+      "promo card",
+      "event promotion section",
+      "banner with thumbnails",
+      "carousel promo banner"
+    ],
+    "variants": [
+      "items: none / 1 / 2 / 3 / 4 / >4",
+      "bottom message: none / 1 / 2"
+    ],
+    "sizes": [
+      "328px wide; 248 / 211 / 281px tall"
+    ],
+    "states": [
+      "Content configurations (not interaction states)"
+    ],
+    "usage": {
+      "do": [
+        "Use the dots when the banner is one of a swipeable set.",
+        "Keep the message to a single line."
+      ],
+      "dont": [
+        "Do not stuff more than 5 thumbnails — use “>4”."
+      ]
+    },
+    "accessibility": [
+      "Expose the action via the chevron button.",
+      "Real images must carry meaningful alt text."
+    ],
+    "contentGuidance": [
+      "Title is the hook; the regular text is a short qualifier."
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \">4\"",
+        "required": false,
+        "default": "none",
+        "description": "Number of thumbnail items in the strip. \">4\" shows 5 (overflowing/clipped)."
+      },
+      {
+        "name": "bottomMessage",
+        "type": "\"none\" | \"1\" | \"2\"",
+        "required": false,
+        "default": "2",
+        "description": "none = no message row · 1 = message · 2 = message + pagination dots."
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Bold message title."
+      }
+    ]
+  },
+  {
+    "slug": "navigation",
+    "name": "Navigation",
+    "summary": "A composite top header: location pill, profile/cart, a category tab strip, and a search row.",
+    "category": "Navigation",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Navigation } from \"@dopamine2.0/ui\";",
+    "storyId": "components-navigation--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6466-4967",
+    "prompts": [
+      "navigation header",
+      "top nav bar",
+      "app header with tabs",
+      "location search nav",
+      "category tab strip"
+    ],
+    "variants": [
+      "labs",
+      "pharmacy",
+      "for you-no scroll",
+      "CP-profile icon",
+      "for you-scroll"
+    ],
+    "sizes": [
+      "361px wide"
+    ],
+    "states": [
+      "Per type: active tab, profile variant, trailing CTA"
+    ],
+    "usage": {
+      "do": [
+        "Match the trailing CTA to the active surface.",
+        "Keep exactly one active tab."
+      ],
+      "dont": [
+        "Do not show more than one primary trailing CTA.",
+        "Do not recolour the CP avatar."
+      ]
+    },
+    "accessibility": [
+      "Tab strip is a tablist with roving arrow-key navigation.",
+      "Location, profile, cart, search and CTA are all labelled buttons."
+    ],
+    "contentGuidance": [
+      "Keep the location detail short; tab labels are single words."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"labs\" | \"pharmacy\" | \"for you-no scroll\" | \"CP-profile icon\" | \"for you-scroll\"",
+        "required": false,
+        "default": "for you-no scroll",
+        "description": "Sets active tab + profile + trailing CTA."
+      },
+      {
+        "name": "locationName",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "locationDetail",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "cartCount",
+        "type": "number",
+        "required": false,
+        "default": "3",
+        "description": "Cart badge count."
+      },
+      {
+        "name": "searchHint",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "statusBar",
+        "type": "boolean",
+        "required": false,
+        "default": "—",
+        "description": "Show the phone status bar (time + signal/wifi/battery) above the header."
+      },
+      {
+        "name": "statusTime",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "batteryLevel",
+        "type": "number",
+        "required": false,
+        "default": "—",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "slug": "sticky",
+    "name": "Sticky",
+    "summary": "Sticky bottom bars: Redirection (status), Rating, Standard, and a floating Video pill.",
+    "category": "Feedback",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Sticky } from \"@dopamine2.0/ui\";",
+    "storyId": "components-sticky--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6525-593",
+    "prompts": [
+      "sticky bar",
+      "bottom notification bar",
+      "delivery tracker sticky",
+      "rating prompt bar",
+      "floating video pill"
+    ],
+    "variants": [
+      "Redirection",
+      "Rating",
+      "Standard",
+      "Video"
+    ],
+    "sizes": [
+      "360px wide (Video 160 × 320px)"
+    ],
+    "states": [
+      "Redirection: Default / Error / Delivery / 2 deliveries / Multiple Delivery"
+    ],
+    "usage": {
+      "do": [
+        "Use Redirection for actionable status; Rating/Standard for a single dismissible prompt.",
+        "Show “+N more” / dots only when deliveries stack."
+      ],
+      "dont": [
+        "Do not stack multiple sticky bars.",
+        "Do not omit the dismiss on promo bars."
+      ]
+    },
+    "accessibility": [
+      "Close/Track/Rate are labelled buttons; the star row is a radiogroup.",
+      "Check text-on-colour contrast for Rating/Standard."
+    ],
+    "contentGuidance": [
+      "Title ≤ ~34 chars; subtitle ellipsises."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"Redirection\" | \"Rating\" | \"Standard\" | \"Video\"",
+        "required": false,
+        "default": "Redirection",
+        "description": "Figma type."
+      },
+      {
+        "name": "state",
+        "type": "\"Rating\" | \"Video\" | \"Default\" | \"Error\" | \"Delivery\" | \"2 deliveries\" | \"Multiple Delivery\" | \"1 button\"",
+        "required": false,
+        "default": "Default",
+        "description": "Redirection state."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "image",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": "Redirection thumbnail; defaults to the Figma prescription tile."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "slug": "horizontal-tabs",
+    "name": "HorizontalTabs",
+    "summary": "Horizontal tabs: underline (text or image chips) and highlighted segmented pills.",
+    "category": "Navigation",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { HorizontalTabs } from \"@dopamine2.0/ui\";",
+    "storyId": "components-horizontal-tabs--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6428-2280",
+    "prompts": [
+      "horizontal tabs",
+      "tab bar",
+      "underline tabs",
+      "segmented control",
+      "tab navigation",
+      "category tabs"
+    ],
+    "variants": [
+      "underline (text / with images)",
+      "highlighted (2 tabs, optional icon + subtext)"
+    ],
+    "sizes": [
+      "Underline: 80px tabs · Highlighted: 328px"
+    ],
+    "states": [
+      "Active per index"
+    ],
+    "usage": {
+      "do": [
+        "Use underline tabs for content sections; highlighted for a compact toggle.",
+        "Keep exactly one active tab."
+      ],
+      "dont": [
+        "Do not use highlighted for more than a few short segments."
+      ]
+    },
+    "accessibility": [
+      "Renders a tablist of tabs with aria-selected.",
+      "Add arrow-key roving tabindex and a tabpanel in the consumer."
+    ],
+    "contentGuidance": [
+      "Keep tab labels short."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"underline\" | \"highlighted\"",
+        "required": false,
+        "default": "underline",
+        "description": "Tab style."
+      },
+      {
+        "name": "items",
+        "type": "HorizontalTabItem[]",
+        "required": true,
+        "default": "—",
+        "description": "Tabs (label, subtext?, icon?)."
+      },
+      {
+        "name": "activeIndex",
+        "type": "number",
+        "required": false,
+        "default": "0",
+        "description": "Selected tab (controlled)."
+      },
+      {
+        "name": "onChange",
+        "type": "(index: number) => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "withImages",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "underline type only: show 64px image chips above the label."
+      }
+    ]
+  },
+  {
+    "slug": "vertical-tabs",
+    "name": "VerticalTabs",
+    "summary": "An 88px vertical category rail; the selected item gets a dark chip, bold label and a right indicator bar.",
+    "category": "Navigation",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { VerticalTabs } from \"@dopamine2.0/ui\";",
+    "storyId": "components-vertical-tabs--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6429-2319",
+    "prompts": [
+      "vertical tabs",
+      "side tabs",
+      "category rail",
+      "vertical navigation rail",
+      "left tab menu"
+    ],
+    "variants": [
+      "Selected item (any index)"
+    ],
+    "sizes": [
+      "88px wide"
+    ],
+    "states": [
+      "Active per index"
+    ],
+    "usage": {
+      "do": [
+        "Use for a category rail beside a content panel.",
+        "Keep exactly one active item."
+      ],
+      "dont": [
+        "Do not use for a long flat list — it is a category switcher."
+      ]
+    },
+    "accessibility": [
+      "Renders a vertical tablist; add arrow-key navigation and panel association in the consumer."
+    ],
+    "contentGuidance": [
+      "Labels are short category names (wrap to 2 lines)."
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "VerticalTabItem[]",
+        "required": true,
+        "default": "—",
+        "description": "Items (label, icon?)."
+      },
+      {
+        "name": "activeIndex",
+        "type": "number",
+        "required": false,
+        "default": "0",
+        "description": "Selected item (controlled)."
+      },
+      {
+        "name": "onChange",
+        "type": "(index: number) => void",
+        "required": false,
+        "default": "—",
+        "description": "Change handler."
+      }
+    ]
+  },
+  {
+    "slug": "swipe-indicator",
+    "name": "SwipeIndicator",
+    "summary": "A thin progress / pagination bar: line-filling or staggered, in Normal and Small.",
+    "category": "Navigation",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { SwipeIndicator } from \"@dopamine2.0/ui\";",
+    "storyId": "components-swipe-indicator--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6401-1174",
+    "prompts": [
+      "swipe indicator",
+      "progress bar",
+      "carousel dots",
+      "pagination indicator",
+      "step progress",
+      "onboarding progress"
+    ],
+    "variants": [
+      "Line Filling",
+      "Staggered"
+    ],
+    "sizes": [
+      "Normal (216px)",
+      "Small (48px)"
+    ],
+    "states": [
+      "current step (1-based)"
+    ],
+    "usage": {
+      "do": [
+        "Use line-filling for progress; staggered for carousel position."
+      ],
+      "dont": [
+        "Do not use for more steps than comfortably fit the width."
+      ]
+    },
+    "accessibility": [
+      "Renders role=progressbar with aria-valuemin/max/now."
+    ],
+    "contentGuidance": [
+      "—"
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"line-filling\" | \"staggered\"",
+        "required": false,
+        "default": "line-filling",
+        "description": "Fill behaviour."
+      },
+      {
+        "name": "size",
+        "type": "\"Normal\" | \"Small\"",
+        "required": false,
+        "default": "Normal",
+        "description": "216px or 48px."
+      },
+      {
+        "name": "total",
+        "type": "number",
+        "required": false,
+        "default": "4",
+        "description": "total number of steps/pages."
+      },
+      {
+        "name": "current",
+        "type": "number",
+        "required": false,
+        "default": "1",
+        "description": "current step, 1-based."
+      }
+    ]
+  },
+  {
+    "slug": "snackbar",
+    "name": "Snackbar",
+    "summary": "A single-line transient message bar: White, Warning, Success, Error, Default, and Default + Action.",
+    "category": "Feedback",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Snackbar } from \"@dopamine2.0/ui\";",
+    "storyId": "components-snackbar--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6405-1125",
+    "prompts": [
+      "snackbar",
+      "toast",
+      "notification bar",
+      "inline alert",
+      "success message",
+      "error toast",
+      "undo snackbar"
+    ],
+    "variants": [
+      "White",
+      "Warning",
+      "Success",
+      "Error",
+      "Default",
+      "Default + Action"
+    ],
+    "sizes": [
+      "328px wide"
+    ],
+    "states": [
+      "Per type surface; close or action trailing"
+    ],
+    "usage": {
+      "do": [
+        "Use the type that matches the message intent.",
+        "Use Default + Action for an undoable action."
+      ],
+      "dont": [
+        "Do not omit the dismiss on promo/info snackbars.",
+        "Do not stack multiple snackbars."
+      ]
+    },
+    "accessibility": [
+      "Renders role=status (polite live region); close is a labelled button.",
+      "Auto-dismiss timing is the consumer's responsibility."
+    ],
+    "contentGuidance": [
+      "Keep the message to a single short line."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"White\" | \"Warning\" | \"Success\" | \"Error\" | \"Default\"",
+        "required": false,
+        "default": "Default",
+        "description": "Surface / intent."
+      },
+      {
+        "name": "message",
+        "type": "ReactNode",
+        "required": true,
+        "default": "—",
+        "description": "The message."
+      },
+      {
+        "name": "leadingIcon",
+        "type": "boolean",
+        "required": false,
+        "default": "—",
+        "description": "Leading help/info icon."
+      },
+      {
+        "name": "action",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Trailing action label (e.g. \"Undo\") — replaces the close button when set."
+      },
+      {
+        "name": "onAction",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "Show the trailing close (✕). Ignored when `action` is set."
+      }
+    ]
+  },
+  {
+    "slug": "tag",
+    "name": "Tag",
+    "summary": "Compact labels and badges: coloured info badges, a notification count, a rating badge, and a NEW badge.",
+    "category": "Display",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Tag } from \"@dopamine2.0/ui\";",
+    "storyId": "components-tag--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6394-1107",
+    "prompts": [
+      "tag",
+      "badge",
+      "info badge",
+      "coloured label",
+      "status badge",
+      "notification count",
+      "notification dot",
+      "rating badge",
+      "new badge",
+      "chip label"
+    ],
+    "variants": [
+      "Info Badge (Purple / Yellow / Blue / Red / Orange / Green)",
+      "Notification tag",
+      "Rating Badge",
+      "New Badge"
+    ],
+    "sizes": [
+      "Tag (11px)"
+    ],
+    "states": [
+      "Content variants (not interaction states)"
+    ],
+    "usage": {
+      "do": [
+        "Use info badges to label status/category with a colour that carries meaning.",
+        "Keep the label to one or two short words.",
+        "Use the rating badge for a numeric score with the star."
+      ],
+      "dont": [
+        "Do not use a tag as a button — it is non-interactive.",
+        "Do not put long text in a badge."
+      ]
+    },
+    "accessibility": [
+      "Renders inline text; ensure the colour is not the only signal of meaning.",
+      "The notification count should be mirrored in an accessible label on its owning control."
+    ],
+    "contentGuidance": [
+      "Info-badge labels are nouns/adjectives (e.g. “Prescription”, “Bestseller”).",
+      "New badge reads “NEW”."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"info\" | \"notification\" | \"rating\" | \"new\"",
+        "required": false,
+        "default": "info",
+        "description": "Which tag family to render."
+      },
+      {
+        "name": "color",
+        "type": "\"Purple\" | \"Yellow\" | \"Blue\" | \"Red\" | \"Orange\" | \"Green\"",
+        "required": false,
+        "default": "Purple",
+        "description": "Info-badge hue (info type only)."
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "required": false,
+        "default": "1",
+        "description": "Notification count (notification type only)."
+      },
+      {
+        "name": "value",
+        "type": "string | number",
+        "required": false,
+        "default": "4.2",
+        "description": "Rating value shown before the star (rating type only)."
+      }
+    ]
+  },
+  {
+    "slug": "tooltip",
+    "name": "Tooltip",
+    "summary": "A dark contextual bubble — lead icon, optional NEW pill, message, and close — with the tail on any of four corners.",
+    "category": "Feedback",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Tooltip } from \"@dopamine2.0/ui\";",
+    "storyId": "components-tooltip--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6621-3120",
+    "prompts": [
+      "tooltip",
+      "hint bubble",
+      "coach mark",
+      "contextual hint",
+      "popover hint",
+      "callout",
+      "onboarding tooltip",
+      "info bubble"
+    ],
+    "variants": [
+      "Top left",
+      "Top right",
+      "Bottom left",
+      "Bottom right"
+    ],
+    "sizes": [
+      "Bubble (max 272px)"
+    ],
+    "states": [
+      "Tail placement; lead/pill/close toggles"
+    ],
+    "usage": {
+      "do": [
+        "Point the tail at the element the tooltip explains.",
+        "Keep the message to a single short line.",
+        "Use the corner variant that keeps the bubble on-screen."
+      ],
+      "dont": [
+        "Do not put essential, always-needed information in a tooltip.",
+        "Do not stack multiple tooltips."
+      ]
+    },
+    "accessibility": [
+      "Renders role=tooltip; the close is a labelled button.",
+      "Trigger association (aria-describedby) is the consumer's responsibility."
+    ],
+    "contentGuidance": [
+      "One short sentence; no period needed."
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"Top left\" | \"Top right\" | \"Bottom left\" | \"Bottom right\"",
+        "required": false,
+        "default": "Top left",
+        "description": "Tail placement — which edge/side the arrow sits on."
+      },
+      {
+        "name": "leadIcon",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "Leading circular icon."
+      },
+      {
+        "name": "newPill",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "Show the green NEW pill."
+      },
+      {
+        "name": "closeIcon",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "Show the trailing close (✕)."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "slug": "coupon-widget",
+    "name": "CouponWidget",
+    "summary": "Cart coupon widget covering the coupon lifecycle: explore, locked, applyable, applied, and the Care Plan stacks.",
+    "category": "Cart",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { CouponWidget } from \"@dopamine2.0/ui\";",
+    "storyId": "components-couponwidget--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6757-2345",
+    "prompts": [
+      "coupon",
+      "coupon widget",
+      "promo code",
+      "discount code",
+      "apply coupon",
+      "cart coupon",
+      "offer widget",
+      "explore coupons"
+    ],
+    "variants": [
+      "No Coupon",
+      "Not Available",
+      "Not Applicable",
+      "Applied",
+      "CarePlan Applied",
+      "CarePlan Not Applicable"
+    ],
+    "sizes": [
+      "360px cart width"
+    ],
+    "states": [
+      "Locked / applyable / applied; Non-CP vs Care Plan user"
+    ],
+    "usage": {
+      "do": [
+        "Show the unlock threshold in the subtitle when a coupon is not yet applicable.",
+        "Use the party icon only for applied savings."
+      ],
+      "dont": [
+        "Do not hide the View-all-coupons entry point.",
+        "Do not mix Care Plan and Non-CP messaging in one row."
+      ]
+    },
+    "accessibility": [
+      "Apply / Applied are text actions — wire them to real buttons in product.",
+      "Care Plan badge carries an accessible label."
+    ],
+    "contentGuidance": [
+      "Titles read like coupon codes (e.g. “1MG ALL | 10% off locked”)."
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "\"No Coupon\" | \"Not Available\" | \"Not Applicable\" | \"Applied\" | \"CarePlan Applied\" | \"CarePlan Not Applicable\"",
+        "required": false,
+        "default": "Not Applicable",
+        "description": "Which coupon lifecycle state to render."
+      }
+    ]
+  },
+  {
+    "slug": "saving-strip",
+    "name": "SavingStrip",
+    "summary": "A green cart savings summary bar — one- or two-line, with Care Plan attribution or a Pay Day Sale badge.",
+    "category": "Cart",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { SavingStrip } from \"@dopamine2.0/ui\";",
+    "storyId": "components-savingstrip--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6763-3519",
+    "prompts": [
+      "saving strip",
+      "savings bar",
+      "total savings",
+      "cart savings",
+      "you're saving",
+      "pay day sale strip",
+      "order savings summary"
+    ],
+    "variants": [
+      "default",
+      "careplan-1line",
+      "careplan",
+      "careplan-chevron",
+      "payday",
+      "payday-chevron"
+    ],
+    "sizes": [
+      "360px cart width"
+    ],
+    "states": [
+      "1-line vs 2-line; plain / Care Plan / Pay Day"
+    ],
+    "usage": {
+      "do": [
+        "Lead with the total saving amount in success green.",
+        "Add the chevron only when the strip is tappable."
+      ],
+      "dont": [
+        "Do not use the Pay Day tag outside a Pay Day sale.",
+        "Do not overflow the strip past two lines."
+      ]
+    },
+    "accessibility": [
+      "Amounts should be readable by screen readers as part of the sentence."
+    ],
+    "contentGuidance": [
+      "“Total Savings of ₹x”, “₹x saved on this order”."
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"careplan-1line\" | \"careplan\" | \"careplan-chevron\" | \"payday\" | \"payday-chevron\"",
+        "required": false,
+        "default": "careplan",
+        "description": "Which saving-strip layout to render."
+      },
+      {
+        "name": "amount",
+        "type": "string",
+        "required": false,
+        "default": "₹292",
+        "description": "Total saving, e.g. \"₹292\"."
+      },
+      {
+        "name": "careplanAmount",
+        "type": "string",
+        "required": false,
+        "default": "₹120",
+        "description": "Care Plan contribution, e.g. \"₹120\" (careplan 2-line variants)."
+      }
+    ]
+  },
+  {
+    "slug": "amount-widget",
+    "name": "AmountWidget",
+    "summary": "Cart billing widget: a collapsed to-be-paid summary or an expanded delivery address + full bill breakdown.",
+    "category": "Cart",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { AmountWidget } from \"@dopamine2.0/ui\";",
+    "storyId": "components-amountwidget--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6763-4065",
+    "prompts": [
+      "amount widget",
+      "bill summary",
+      "cart total",
+      "to be paid",
+      "payment breakdown",
+      "billing widget",
+      "order total",
+      "delivery address bill"
+    ],
+    "variants": [
+      "Collapsed",
+      "Expanded"
+    ],
+    "sizes": [
+      "360px cart width"
+    ],
+    "states": [
+      "Collapsed summary / expanded breakdown"
+    ],
+    "usage": {
+      "do": [
+        "Show the savings pill next to the payable amount when collapsed.",
+        "Mark discounts and NeuCoins in success green."
+      ],
+      "dont": [
+        "Do not hide the total amount.",
+        "Do not omit the delivery fee strike-through when it is free."
+      ]
+    },
+    "accessibility": [
+      "Bill rows are label/value pairs; keep reading order label→value."
+    ],
+    "contentGuidance": [
+      "Row labels are nouns (“Item total (MRP)”, “Delivery fee”)."
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "\"Collapsed\" | \"Expanded\"",
+        "required": false,
+        "default": "Expanded",
+        "description": "Collapsed summary or expanded bill breakdown."
+      }
+    ]
+  },
+  {
+    "slug": "care-plan-card",
+    "name": "CarePlanCard",
+    "summary": "Care Plan upsell card (cream gradient) — added / updated benefit summaries or a not-added illustrated pitch.",
+    "category": "Cart",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { CarePlanCard } from \"@dopamine2.0/ui\";",
+    "storyId": "components-careplancard--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6763-4245",
+    "prompts": [
+      "care plan card",
+      "careplan",
+      "membership upsell",
+      "plan card",
+      "subscription card",
+      "add plan",
+      "benefits card"
+    ],
+    "variants": [
+      "Added",
+      "Not Added",
+      "updated"
+    ],
+    "sizes": [
+      "328px card"
+    ],
+    "states": [
+      "Plan added / updated (Remove) vs not added (Add Plan)"
+    ],
+    "usage": {
+      "do": [
+        "Show the extra saving amount in the header for added/not-added.",
+        "Use the dark Add Plan button only in the not-added state."
+      ],
+      "dont": [
+        "Do not show Remove when the plan is not added."
+      ]
+    },
+    "accessibility": [
+      "Add Plan / Remove are real buttons; wire onAction.",
+      "Benefit ticks are decorative — text carries the meaning."
+    ],
+    "contentGuidance": [
+      "“Saved ₹x extra with Care Plan”, “Cart updated with Care Plan”."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"Added\" | \"Not Added\" | \"updated\"",
+        "required": false,
+        "default": "Added",
+        "description": "Care Plan card state."
+      },
+      {
+        "name": "onAction",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": "Add Plan / Remove handler."
+      }
+    ]
+  },
+  {
+    "slug": "order-strip",
+    "name": "OrderStrip",
+    "summary": "Cart order strip: pharmacy delivery sections with SKU rows (Rx / non-Rx), compact rows, and diagnostics/labs cards.",
+    "category": "Cart",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { OrderStrip } from \"@dopamine2.0/ui\";",
+    "storyId": "components-orderstrip--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6765-5494",
+    "prompts": [
+      "order strip",
+      "cart item row",
+      "sku row",
+      "product row",
+      "pharmacy order",
+      "lab test card",
+      "diagnostics card",
+      "delivery strip"
+    ],
+    "variants": [
+      "Pharma Rx",
+      "Pharma non Rx",
+      "compact Rx",
+      "compact non Rx",
+      "Labs Rapid Report",
+      "Labs Default"
+    ],
+    "sizes": [
+      "360px (pharma/labs)",
+      "328px (compact)"
+    ],
+    "states": [
+      "Rx vs non-Rx; rapid-report vs default labs"
+    ],
+    "usage": {
+      "do": [
+        "Show the Rx tab only on prescription products.",
+        "Group products under their delivery-time header."
+      ],
+      "dont": [
+        "Do not omit the strike-through MRP next to the discounted price."
+      ]
+    },
+    "accessibility": [
+      "Quantity/patient steppers must be operable controls in product.",
+      "Product images are decorative; the name carries meaning."
+    ],
+    "contentGuidance": [
+      "Delivery headers read as times (“30 Minutes”, “10 PM, Today”)."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"Pharma Rx\" | \"Pharma non Rx\" | \"compact Rx\" | \"compact non Rx\" | \"Labs Rapid Report\" | \"Labs Default\"",
+        "required": false,
+        "default": "Pharma Rx",
+        "description": "Which order-strip variant to render."
+      }
+    ]
+  },
+  {
+    "slug": "bottomsheet",
+    "name": "Bottomsheet",
+    "summary": "A sheet that slides up from the bottom over a scrim, with floating close (and optional back) controls.",
+    "category": "Feedback",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Bottomsheet } from \"@dopamine2.0/ui\";",
+    "storyId": "components-bottomsheet--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6703-6222",
+    "prompts": [
+      "bottom sheet",
+      "bottomsheet",
+      "slide up sheet",
+      "action sheet",
+      "drawer",
+      "modal sheet",
+      "half sheet"
+    ],
+    "variants": [
+      "default",
+      "with subheading"
+    ],
+    "sizes": [
+      "360px width"
+    ],
+    "states": [
+      "No header vs title + subtitle; back button optional"
+    ],
+    "usage": {
+      "do": [
+        "Use for contextual content/actions without leaving the screen.",
+        "Keep the sheet body scrollable when content overflows."
+      ],
+      "dont": [
+        "Do not stack multiple bottom sheets.",
+        "Do not use for a simple confirmation — use Dialog."
+      ]
+    },
+    "accessibility": [
+      "role=dialog, aria-modal.",
+      "The close and back controls are labelled buttons."
+    ],
+    "contentGuidance": [
+      "Title is a short noun phrase; subtitle adds one supporting line."
+    ],
+    "props": [
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Optional subheading under the title (body-14, tertiary)."
+      },
+      {
+        "name": "backButton",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Show the floating back button (top-left)."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "required": false,
+        "default": "—",
+        "description": "Fixed sheet height in px (clamped 128–600). Omit for content-driven sizing."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onBack",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Header title (adds the header + divider)."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": "Sheet body."
+      }
+    ]
+  },
+  {
+    "slug": "dialog",
+    "name": "Dialog",
+    "summary": "A centred modal card over a scrim with a floating close — heading, description, and one or two CTAs.",
+    "category": "Feedback",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Dialog } from \"@dopamine2.0/ui\";",
+    "storyId": "components-dialog--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6703-6311",
+    "prompts": [
+      "dialog",
+      "dialog box",
+      "modal",
+      "alert",
+      "confirmation dialog",
+      "popup",
+      "confirm modal"
+    ],
+    "variants": [
+      "cta",
+      "image-cta",
+      "image-2cta"
+    ],
+    "sizes": [
+      "328px width"
+    ],
+    "states": [
+      "1 CTA (Fill) or 2 CTA (Fill + Outline); with or without image"
+    ],
+    "usage": {
+      "do": [
+        "Use for a focused decision or confirmation.",
+        "Lead the primary action with a Fill Button."
+      ],
+      "dont": [
+        "Do not use for long or scrollable content — use Bottomsheet."
+      ]
+    },
+    "accessibility": [
+      "role=dialog, aria-modal.",
+      "Actions are the DS Button component."
+    ],
+    "contentGuidance": [
+      "Heading is a short outcome; description ≤ 2 lines."
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"cta\" | \"image-cta\" | \"image-2cta\"",
+        "required": false,
+        "default": "image-2cta",
+        "description": "Which dialog layout to render."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "required": false,
+        "default": "Heading",
+        "description": "Dialog title."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": "Supporting copy."
+      },
+      {
+        "name": "image",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": "Optional 64px media slot (image variants). Defaults to a placeholder box."
+      },
+      {
+        "name": "primaryLabel",
+        "type": "string",
+        "required": false,
+        "default": "Button",
+        "description": "Fill button label."
+      },
+      {
+        "name": "secondaryLabel",
+        "type": "string",
+        "required": false,
+        "default": "Button",
+        "description": "Outline button label (2-CTA variant)."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onPrimary",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onSecondary",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "slug": "quantity-selector",
+    "name": "QuantitySelector",
+    "summary": "A modal single-select quantity picker over a scrim: a heading, a scrollable radio list, and an optional Remove footer.",
+    "category": "Selection",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { QuantitySelector } from \"@dopamine2.0/ui\";",
+    "storyId": "components-quantityselector--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6703-6776",
+    "prompts": [
+      "quantity selector",
+      "quantity picker",
+      "select quantity",
+      "number picker",
+      "option picker",
+      "single select list",
+      "radio list sheet"
+    ],
+    "variants": [
+      "without remove button",
+      "with remove button"
+    ],
+    "sizes": [
+      "328px width"
+    ],
+    "states": [
+      "Selected row; Remove footer optional"
+    ],
+    "usage": {
+      "do": [
+        "Use to pick one quantity/option from a bounded list.",
+        "Add the Remove footer when the item can be removed entirely."
+      ],
+      "dont": [
+        "Do not use for multi-select — this is single-select."
+      ]
+    },
+    "accessibility": [
+      "role=radiogroup with aria-checked rows.",
+      "Remove is a labelled button."
+    ],
+    "contentGuidance": [
+      "Options are short (numbers or brief labels)."
+    ],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "required": false,
+        "default": "Heading",
+        "description": "Card heading."
+      },
+      {
+        "name": "options",
+        "type": "(string | number)[]",
+        "required": false,
+        "default": "[1..6]",
+        "description": "Selectable values. Defaults to 1–6."
+      },
+      {
+        "name": "selectedIndex",
+        "type": "number",
+        "required": false,
+        "default": "0",
+        "description": "Index of the selected option."
+      },
+      {
+        "name": "removeButton",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Show the Remove footer."
+      },
+      {
+        "name": "onSelect",
+        "type": "(index: number) => void",
+        "required": false,
+        "default": "—",
+        "description": "Selection callback."
+      },
+      {
+        "name": "onRemove",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "slug": "pack-of-multiples",
+    "name": "PackOfMultiples",
+    "summary": "A modal 'Select Quantity' picker for buying packs — each row shows the multiple, MRP, price and discount, with an optional Recommended row.",
+    "category": "Cart",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { PackOfMultiples } from \"@dopamine2.0/ui\";",
+    "storyId": "components-packofmultiples--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6703-6807",
+    "prompts": [
+      "pack of multiples",
+      "select quantity packs",
+      "buy in bulk",
+      "multi pack selector",
+      "bulk pricing picker",
+      "pack size selector",
+      "quantity discount sheet"
+    ],
+    "variants": [
+      "selected recommendation",
+      "not selected recommendation",
+      "no recommendation"
+    ],
+    "sizes": [
+      "328px width"
+    ],
+    "states": [
+      "Recommended row (selected = coral tint, not selected = green tint); plain rows"
+    ],
+    "usage": {
+      "do": [
+        "Use to sell packs/multiples with per-pack pricing.",
+        "Mark at most one row Recommended."
+      ],
+      "dont": [
+        "Do not omit the struck MRP beside the pack price."
+      ]
+    },
+    "accessibility": [
+      "role=radiogroup with aria-checked rows.",
+      "Prices read in order MRP → price → discount."
+    ],
+    "contentGuidance": [
+      "Discount tags read like '55% off'; the extra-discount line is short."
+    ],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "required": false,
+        "default": "Select Quantity",
+        "description": "Card heading."
+      },
+      {
+        "name": "options",
+        "type": "PackOption[]",
+        "required": false,
+        "default": "sample packs",
+        "description": "Pack rows (qty, mrp, price, discount, recommended?, extra?)."
+      },
+      {
+        "name": "selectedIndex",
+        "type": "number",
+        "required": false,
+        "default": "0",
+        "description": "Index of the selected pack."
+      },
+      {
+        "name": "removeButton",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Show the Remove footer."
+      },
+      {
+        "name": "onSelect",
+        "type": "(index: number) => void",
+        "required": false,
+        "default": "—",
+        "description": "Selection callback."
+      },
+      {
+        "name": "onRemove",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "slug": "product",
+    "name": "Product",
+    "summary": "PDP product hero: an image carousel, then title / brand / composition, and an optional green alternative pill.",
+    "category": "Display",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Product } from \"@dopamine2.0/ui\";",
+    "storyId": "components-product--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6825-4912",
+    "prompts": [
+      "product hero",
+      "pdp hero",
+      "product card",
+      "product image carousel",
+      "product title brand composition",
+      "generic alternative"
+    ],
+    "variants": [
+      "with alternative pill",
+      "without"
+    ],
+    "sizes": [
+      "360px width"
+    ],
+    "states": [
+      "alternative on/off"
+    ],
+    "usage": {
+      "do": [
+        "Lead with the product image carousel and title.",
+        "Use the alternative pill to surface a cheaper generic."
+      ],
+      "dont": [
+        "Do not omit the composition on a medicine PDP."
+      ]
+    },
+    "accessibility": [
+      "Carousel scrolls horizontally.",
+      "The alternative pill is a labelled button."
+    ],
+    "contentGuidance": [
+      "Title is the product name; brand is the manufacturer."
+    ],
+    "props": [
+      {
+        "name": "numberOfImages",
+        "type": "1 | 2 | 3",
+        "required": false,
+        "default": "—",
+        "description": "How many placeholder image slots to render when `images` is not provided (Figma 1/2/3)."
+      },
+      {
+        "name": "images",
+        "type": "ReactNode[]",
+        "required": false,
+        "default": "2 placeholders",
+        "description": "Explicit image slots (overrides `numberOfImages`). Rendered in a swipeable carousel."
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Manufacturer."
+      },
+      {
+        "name": "composition",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "compositionValue",
+        "type": "string",
+        "required": false,
+        "default": "Telmisartan (40mg)",
+        "description": "Underlined composition."
+      },
+      {
+        "name": "alternative",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "Show the green \"generic alternative\" CTA pill."
+      },
+      {
+        "name": "alternativeText",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onAlternative",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "default": "Telma 40 Tablet",
+        "description": "Product name."
+      }
+    ]
+  },
+  {
+    "slug": "product-label",
+    "name": "ProductLabel",
+    "summary": "PDP feature strip: a row of trust/feature badges (icon + bold title / secondary description), separated by dividers.",
+    "category": "Display",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { ProductLabel } from \"@dopamine2.0/ui\";",
+    "storyId": "components-productlabel--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6825-4914",
+    "prompts": [
+      "product label",
+      "feature strip",
+      "trust badges",
+      "genuine prescription badge",
+      "pdp feature row",
+      "highlight strip"
+    ],
+    "variants": [
+      "configurable items"
+    ],
+    "sizes": [
+      "360px width"
+    ],
+    "states": [
+      "optional dotted underline per item"
+    ],
+    "usage": {
+      "do": [
+        "Use for trust/feature signals (Genuine, Prescription, popularity)."
+      ],
+      "dont": [
+        "Do not overload with more than 3–4 items."
+      ]
+    },
+    "accessibility": [
+      "Icons are decorative; titles carry meaning."
+    ],
+    "contentGuidance": [
+      "Keep titles to one or two words."
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "ProductLabelItem[]",
+        "required": false,
+        "default": "Genuine / Prescription / popularity",
+        "description": "Feature badges (icon, title, description, underline?)."
+      }
+    ]
+  },
+  {
+    "slug": "add-to-cart-pill",
+    "name": "AddToCartPill",
+    "summary": "PDP add-to-cart bar: price (effective / struck MRP / discount) and an ADD button; default or compact sticky.",
+    "category": "Cart",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { AddToCartPill } from \"@dopamine2.0/ui\";",
+    "storyId": "components-addtocartpill--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6825-6198",
+    "prompts": [
+      "add to cart",
+      "add to cart pill",
+      "pdp price bar",
+      "buy bar",
+      "sticky add to cart",
+      "price and add button"
+    ],
+    "variants": [
+      "default",
+      "sticky"
+    ],
+    "sizes": [
+      "360px width"
+    ],
+    "states": [
+      "default (with pack/tax note) vs sticky (compact)"
+    ],
+    "usage": {
+      "do": [
+        "Use `sticky` for the pinned bottom bar.",
+        "Keep the struck MRP next to the price."
+      ],
+      "dont": [
+        "Do not hide the effective price."
+      ]
+    },
+    "accessibility": [
+      "ADD is the DS Button."
+    ],
+    "contentGuidance": [
+      "Discount reads like '7% off'."
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "\"default\" | \"sticky\"",
+        "required": false,
+        "default": "default",
+        "description": "Layout variant."
+      },
+      {
+        "name": "price",
+        "type": "string",
+        "required": false,
+        "default": "₹371",
+        "description": "Effective price, e.g. \"₹371\"."
+      },
+      {
+        "name": "mrp",
+        "type": "string",
+        "required": false,
+        "default": "₹100",
+        "description": "Struck MRP, e.g. \"₹100\"."
+      },
+      {
+        "name": "discount",
+        "type": "string",
+        "required": false,
+        "default": "7% off",
+        "description": "Discount, e.g. \"7% off\"."
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Pack unit line, e.g. \"30 tablets\" (default state only)."
+      },
+      {
+        "name": "taxNote",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": "Tax note, e.g. \"(inclusive of all taxes)\" (default state only)."
+      },
+      {
+        "name": "addLabel",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onAdd",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": "ADD callback."
+      }
+    ]
+  },
+  {
+    "slug": "offer",
+    "name": "Offer",
+    "summary": "PDP offers section: an optional promo banner and a 'Save more with additional offers' list, closed by a See-all action.",
+    "category": "Display",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { Offer } from \"@dopamine2.0/ui\";",
+    "storyId": "components-offer--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6825-5309",
+    "prompts": [
+      "offers section",
+      "additional offers",
+      "bank offers",
+      "cashback offers list",
+      "pdp offers",
+      "see all offers"
+    ],
+    "variants": [
+      "with banner",
+      "list only"
+    ],
+    "sizes": [
+      "360px width"
+    ],
+    "states": [
+      "banner optional"
+    ],
+    "usage": {
+      "do": [
+        "Use to surface payment/cashback offers on the PDP."
+      ],
+      "dont": [
+        "Do not bury the primary price below the offers."
+      ]
+    },
+    "accessibility": [
+      "Offer rows and See-all are buttons."
+    ],
+    "contentGuidance": [
+      "Row title is the offer; subtitle repeats the detail."
+    ],
+    "props": [
+      {
+        "name": "banner",
+        "type": "ReactNode",
+        "required": false,
+        "default": "—",
+        "description": "Optional promo banner (a 328×164 media slot)."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "offers",
+        "type": "OfferRow[]",
+        "required": false,
+        "default": "3 sample offers",
+        "description": "Offer rows (icon, title, subtitle)."
+      },
+      {
+        "name": "seeAllLabel",
+        "type": "string",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onSeeAll",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": "See-all callback."
+      }
+    ]
+  },
+  {
+    "slug": "product-information",
+    "name": "ProductInformation",
+    "summary": "PDP information accordion: collapsible sections (title + rotating chevron) with an optional See more / See less read-more.",
+    "category": "Display",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { ProductInformation } from \"@dopamine2.0/ui\";",
+    "storyId": "components-productinformation--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6933-2425",
+    "prompts": [
+      "product information",
+      "pdp accordion",
+      "collapsible sections",
+      "dosage key usage faq accordion",
+      "expandable content sections",
+      "see more see less"
+    ],
+    "variants": [
+      "configurable sections"
+    ],
+    "sizes": [
+      "360px width"
+    ],
+    "states": [
+      "expanded / collapsed per section; read-more clamped / expanded"
+    ],
+    "usage": {
+      "do": [
+        "Use for long PDP content split into named sections.",
+        "Mark long sections `readMore`."
+      ],
+      "dont": [
+        "Do not open every section by default."
+      ]
+    },
+    "accessibility": [
+      "Headers are buttons with aria-expanded; the chevron rotates on expand."
+    ],
+    "contentGuidance": [
+      "Section titles are short nouns (Dosage, Key Usage)."
+    ],
+    "props": [
+      {
+        "name": "sections",
+        "type": "ProductInfoSection[]",
+        "required": false,
+        "default": "7 sample sections",
+        "description": "Sections { title, content, defaultOpen?, readMore? }."
+      }
+    ]
+  },
+  {
+    "slug": "quick-links",
+    "name": "QuickLinks",
+    "summary": "Homepage quick links: a row of shortcut tiles plus a delivery promo (For you) or two outline pills (Labs).",
+    "category": "Navigation",
+    "status": "ready",
+    "package": "@dopamine2.0/ui",
+    "import": "import { QuickLinks } from \"@dopamine2.0/ui\";",
+    "storyId": "components-quicklinks--playground",
+    "figma": "https://www.figma.com/design/BsQQUym4xOYfOs419MpBBX/Components-%7C-Dopamine-2.0?node-id=6934-4002",
+    "prompts": [
+      "quick links",
+      "homepage shortcuts",
+      "shortcut tiles",
+      "quick actions row",
+      "home quick links",
+      "reorder health plans tiles",
+      "labs quick links"
+    ],
+    "variants": [
+      "For you",
+      "Labs"
+    ],
+    "sizes": [
+      "360px width"
+    ],
+    "states": [
+      "For you (icon tiles + delivery) vs Labs (labelled tiles + pills)"
+    ],
+    "usage": {
+      "do": [
+        "Use directly under the homepage header.",
+        "Keep to four tiles per row."
+      ],
+      "dont": [
+        "Do not mix For-you and Labs tiles in one strip."
+      ]
+    },
+    "accessibility": [
+      "Tiles, pills and the delivery card are buttons."
+    ],
+    "contentGuidance": [
+      "Tile labels are one or two short words."
+    ],
+    "props": [
+      {
+        "name": "type",
+        "type": "\"For you\" | \"Labs\"",
+        "required": false,
+        "default": "For you",
+        "description": "Which quick-links layout to render."
+      },
+      {
+        "name": "items",
+        "type": "QuickLinkTile[]",
+        "required": false,
+        "default": "sample tiles",
+        "description": "The four shortcut tiles."
+      },
+      {
+        "name": "actions",
+        "type": "QuickLinkAction[]",
+        "required": false,
+        "default": "Family hub / Insights",
+        "description": "Labs only: the two trailing outline pills."
+      },
+      {
+        "name": "delivery",
+        "type": "{ text: ReactNode; count?: string; pages?: number; }",
+        "required": false,
+        "default": "30-min promo",
+        "description": "For you only: the delivery promo (text + pager count e.g. \"1/4\")."
+      },
+      {
+        "name": "onTile",
+        "type": "(index: number) => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "type": "(index: number) => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      },
+      {
+        "name": "onDelivery",
+        "type": "() => void",
+        "required": false,
+        "default": "—",
+        "description": ""
+      }
+    ]
+  }
+]

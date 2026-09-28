@@ -1,0 +1,45 @@
+{
+  "name": "@dopamine2.0/ui",
+  "version": "0.1.0",
+  "description": "Dopamine2.0 React component library and design tokens.",
+  "private": true,
+  "type": "module",
+  "files": ["dist"],
+  "sideEffects": ["**/*.css"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./button": {
+      "types": "./dist/Button.d.ts",
+      "import": "./dist/Button.js"
+    },
+    "./stepper": {
+      "types": "./dist/Stepper.d.ts",
+      "import": "./dist/Stepper.js"
+    },
+    "./floating-action-button": {
+      "types": "./dist/FloatingActionButton.d.ts",
+      "import": "./dist/FloatingActionButton.js"
+    },
+    "./suggestion-chip": {
+      "types": "./dist/SuggestionChip.d.ts",
+      "import": "./dist/SuggestionChip.js"
+    },
+    "./tokens": {
+      "types": "./dist/generated/tokens.d.ts",
+      "import": "./dist/generated/tokens.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  }
+}

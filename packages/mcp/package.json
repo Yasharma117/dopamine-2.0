@@ -1,0 +1,25 @@
+{
+  "name": "@dopamine2.0/mcp",
+  "version": "0.2.0",
+  "description": "MCP server that lets any coding agent discover, document, and preview Dopamine2.0 UI.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "dopamine2-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
