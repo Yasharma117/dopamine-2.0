@@ -45,7 +45,7 @@ export function SelectAddress({ initialStep = "cart" }: { initialStep?: AddressS
           step === "discard" ? (
             <Dialog
               variant="image-2cta"
-              heading="Discard this address?"
+              aria-label="Discard this address?" heading="Discard this address?"
               description="You've entered a pincode and flat number. They won't be saved."
               primaryLabel="Keep editing"
               secondaryLabel="Discard"
@@ -89,7 +89,7 @@ export function SelectAddress({ initialStep = "cart" }: { initialStep?: AddressS
       }
       overlay={
         step === "sheet" ? (
-          <Bottomsheet title="Deliver to" subtitle="Choose a saved address" onClose={() => setStep("cart")}>
+          <Bottomsheet aria-label="Deliver to" title="Deliver to" subtitle="Choose a saved address" onClose={() => setStep("cart")}>
             <Stack gap={0}>
               {ADDRESSES.map((a, i) => (
                 <div key={a.id}>

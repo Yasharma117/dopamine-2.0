@@ -20,7 +20,11 @@ export default defineConfig({
           name: "storybook",
           browser: {
             enabled: true,
-            provider: playwright({}),
+            // PLAYWRIGHT_CHROMIUM_PATH lets sandboxes/CI point at a preinstalled Chromium whose version
+            // differs from the one this Playwright release expects. Unset → Playwright's own browser.
+            provider: playwright(
+              process.env.PLAYWRIGHT_CHROMIUM_PATH ? { launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } } : {}
+            ),
             headless: true,
             instances: [{ browser: "chromium" }]
           }

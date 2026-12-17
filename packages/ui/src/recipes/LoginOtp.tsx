@@ -118,7 +118,7 @@ export function LoginOtp({ still = false, initialStep = "phone" }: { initialStep
         step === "otp-locked" ? (
           <Dialog
             variant="cta"
-            heading="Too many attempts"
+            aria-label="Too many attempts" heading="Too many attempts"
             description="For your security, wait 15 minutes before requesting a new code."
             primaryLabel="Back to cart"
           />

@@ -71,7 +71,7 @@ export function UploadPrescription({ still = false, initialStep = "cart" }: { in
       }
       overlay={
         step === "sources" ? (
-          <Bottomsheet title="Upload prescription" subtitle="Clear photo of the full page, with doctor's signature" onClose={() => setStep("cart")}>
+          <Bottomsheet aria-label="Upload prescription" title="Upload prescription" subtitle="Clear photo of the full page, with doctor's signature" onClose={() => setStep("cart")}>
             <Stack gap={0}>
               <ListRow title="Take a photo" meta="Use your camera" onClick={() => setStep("uploading")} />
               <Hairline inset={false} />

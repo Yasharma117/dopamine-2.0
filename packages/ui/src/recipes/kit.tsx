@@ -40,9 +40,11 @@ export function Phone({
     width: 360
   };
   return (
-    <section style={shell} aria-label={label}>
+    // role="group", not a landmark: storyboards render many phones and landmarks must be unique.
+    <div style={shell} role="group" aria-label={label}>
       {header ? <div style={{ flex: "0 0 auto", background: "var(--semantic-color-background-primary)" }}>{header}</div> : null}
-      <div style={{ display: "flex", flex: "1 1 auto", flexDirection: "column", minHeight: 0, overflowY: "auto" }}>{children}</div>
+      {/* tabIndex: a scrolling region must be keyboard-reachable (axe scrollable-region-focusable). */}
+      <div tabIndex={0} aria-label="Screen content" role="group" style={{ display: "flex", flex: "1 1 auto", flexDirection: "column", minHeight: 0, outline: "none", overflowY: "auto" }}>{children}</div>
       {footer ? <div style={{ flex: "0 0 auto" }}>{footer}</div> : null}
       {overlay ? (
         // Overlay layer above every in-page stacking context (GAP-10: InputField labels use z-index 2,
@@ -51,7 +53,7 @@ export function Phone({
           <div style={{ display: "contents", pointerEvents: "auto" }}>{overlay}</div>
         </div>
       ) : null}
-    </section>
+    </div>
   );
 }
 

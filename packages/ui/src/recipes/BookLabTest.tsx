@@ -46,7 +46,7 @@ export function BookLabTest({ initialStep = "slot-empty" }: { initialStep?: LabS
       }
       overlay={
         step === "patient-sheet" ? (
-          <Bottomsheet title="Who is this test for?" onClose={() => setStep("slot-empty")}>
+          <Bottomsheet aria-label="Who is this test for?" title="Who is this test for?" onClose={() => setStep("slot-empty")}>
             <Stack gap={0}>
               {["Self · Riya, 34F", "Arjun Sharma · 36M", "Kamla Devi · 67F"].map((p) => (
                 <Choice key={p} control={<Radio label={p} checked={p === patient} onClick={() => setPatient(p)} />} title={p} />
