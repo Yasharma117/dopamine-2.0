@@ -26,10 +26,13 @@
     "check:tokens": "node scripts/generate-tokens.mjs --check",
     "build:ui": "tsc -p packages/ui/tsconfig.build.json && node scripts/copy-ui-css.mjs",
     "pack:ui": "node scripts/prepare-artifacts.mjs && npm pack ./packages/ui --pack-destination ./artifacts",
-    "test": "npm run check:tokens && npm run build:ui && npm run test:storybook && node --test tests/token-and-package.test.mjs",
+    "test": "npm run check:tokens && npm run test:quality && npm run build:ui && npm run test:storybook && node --test tests/token-and-package.test.mjs",
     "test:site": "node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern public/storybook",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "ds:check": "tsx packages/quality/src/cli.ts",
+    "ds:eval": "tsx packages/quality/src/briefs.ts",
+    "test:quality": "node --import tsx --test tests/quality.test.mts"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

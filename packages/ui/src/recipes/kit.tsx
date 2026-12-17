@@ -154,6 +154,7 @@ export function ListRow({
   label?: string;
 }) {
   return (
+    // ds-quality-ignore-next-line ux/raw-control: list row primitive — no DS list-row component yet (GAP-05)
     <button
       type="button"
       onClick={onClick}
@@ -236,6 +237,7 @@ export function Storyboard({ frames }: { frames: { id: string; caption: string; 
  */
 export function Tappable({ label, onClick, children }: { label: string; onClick?: () => void; children: ReactNode }) {
   return (
+    // ds-quality-ignore-next-line ux/raw-control: reset wrapper — CouponWidget/OrderStrip expose no click target (GAP-03)
     <button
       type="button"
       aria-label={label}

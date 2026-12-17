@@ -127,3 +127,16 @@ its scroll (e.g. "Upload prescription" on the Pharmacy home). Never alongside a 
 
 **Rule.** Every interactive element has a hit area ≥ 44×44 CSS px, even when the visible glyph is
 smaller (chevrons, close icons). DS components already comply; hand-composed rows must too.
+
+---
+
+## ACT-10 · Use the DS control; a hand-rolled control needs a written reason
+`severity: warn` · `check: ux/raw-control` · `reviewer: code`
+
+**Rule.** Buttons, inputs, checkboxes, radios and toggles come from `@dopamine2.0/ui`. A raw
+`<button>`/`<input>` is allowed only for a composition primitive the DS doesn't cover (a tappable
+list row, a reset wrapper that makes a non-interactive DS block tappable) and must say so inline:
+`// ds-quality-ignore-next-line ux/raw-control: <reason>`. The reason becomes a component request
+in the feedback inbox.
+
+**❌ Don't** `<button className="my-cta" style={{ background: "#ff5443" }}>Pay</button>`

@@ -28,7 +28,7 @@ const sticky: CSSProperties = { background: "var(--semantic-color-background-pri
 // Block (not flex) scroller so fixed-height children (the carousel) keep their height and scroll,
 // rather than being compressed by flex-shrink. Extra bottom padding clears the pop-up buy bar.
 const body: CSSProperties = { flex: "1 1 auto", minHeight: 0, overflowY: "auto", paddingBottom: 72 };
-const band: CSSProperties = { background: "var(--base-color-cool-neutral-95)", height: 8, flex: "0 0 auto" };
+const band: CSSProperties = { background: "var(--semantic-color-background-subtle)", height: 8, flex: "0 0 auto" };
 const hairline: CSSProperties = { background: "var(--semantic-color-divider-subtle)", height: 1, flex: "0 0 auto" };
 const buyBar: CSSProperties = {
   background: "var(--semantic-color-background-primary)",
