@@ -44,7 +44,13 @@ export function Phone({
       {header ? <div style={{ flex: "0 0 auto", background: "var(--semantic-color-background-primary)" }}>{header}</div> : null}
       <div style={{ display: "flex", flex: "1 1 auto", flexDirection: "column", minHeight: 0, overflowY: "auto" }}>{children}</div>
       {footer ? <div style={{ flex: "0 0 auto" }}>{footer}</div> : null}
-      {overlay}
+      {overlay ? (
+        // Overlay layer above every in-page stacking context (GAP-10: InputField labels use z-index 2,
+        // DS overlays set none). pointer-events pass through except on the overlay's own boxes.
+        <div style={{ inset: 0, pointerEvents: "none", position: "absolute", zIndex: 10 }}>
+          <div style={{ display: "contents", pointerEvents: "auto" }}>{overlay}</div>
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -218,5 +224,40 @@ export function Storyboard({ frames }: { frames: { id: string; caption: string; 
         </figure>
       ))}
     </div>
+  );
+}
+
+/**
+ * Makes a non-interactive DS block (e.g. CouponWidget, OrderStrip) tappable without a clickable
+ * div (A11Y-01): a reset native <button> that adds no visual styling of its own.
+ * Exists because those components expose no click target yet — see GAP-03 in guidelines/recipes.
+ */
+export function Tappable({ label, onClick, children }: { label: string; onClick?: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      style={{ background: "transparent", border: 0, cursor: "pointer", display: "block", font: "inherit", padding: 0, textAlign: "inherit", width: "100%" }}
+    >
+      {children}
+    </button>
+  );
+}
+
+/**
+ * A selection row: DS Radio/Checkbox + visible text, the whole row tappable via a native <label>
+ * (a <button> is labelable, so a click anywhere on the row activates the control).
+ * Exists because Radio/Checkbox render no visible label — see GAP-09.
+ */
+export function Choice({ control, title, meta }: { control: ReactNode; title: ReactNode; meta?: ReactNode }) {
+  return (
+    <label style={{ alignItems: "flex-start", cursor: "pointer", display: "flex", gap: "var(--space-12)", minHeight: 44, padding: "var(--space-8) 0" }}>
+      <span style={{ flex: "0 0 auto", paddingTop: "var(--space-2)" }}>{control}</span>
+      <span style={{ display: "flex", flex: "1 1 auto", flexDirection: "column", gap: "var(--space-4)", minWidth: 0 }}>
+        <Text as="span" variant="bodyStrong">{title}</Text>
+        {meta ? <Text as="span" variant="meta" tone="tertiary">{meta}</Text> : null}
+      </span>
+    </label>
   );
 }

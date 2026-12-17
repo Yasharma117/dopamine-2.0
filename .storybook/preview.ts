@@ -20,8 +20,8 @@ const preview: Preview = {
       toc: true
     },
     options: {
-      // Blade-style taxonomy order: learn → tokens → parts → compositions.
-      storySort: { order: ["Guides", "Foundations", "Components", "Patterns", "*"] }
+      // Taxonomy order: learn → tokens → parts → compositions → end-to-end flows → judgement.
+      storySort: { order: ["Guides", "Foundations", "Components", "Patterns", "Recipes", ["Overview", "*"], "Decisions", ["Overview", "*"], "Quality", "*"] }
     },
     // Mobile device presets — these are a mobile design system, so the viewport
     // toolbar defaults to phone sizes. Patterns opt into `phone` via story globals.

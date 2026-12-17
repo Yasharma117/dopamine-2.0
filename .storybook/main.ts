@@ -5,6 +5,7 @@ const config: StorybookConfig = {
   stories: [
     "../packages/tokens/**/*.mdx",
     "../packages/tokens/**/*.stories.@(ts|tsx)",
+    "../packages/ui/src/**/*.mdx",
     "../packages/ui/src/**/*.stories.@(ts|tsx)"
   ],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-vitest"],

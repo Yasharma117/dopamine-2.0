@@ -23,21 +23,21 @@ export const LOGIN_STEPS: { id: LoginStep; caption: string }[] = [
 
 const NUMBER = "98765 43210";
 
-export function LoginOtp({ initialStep = "phone" }: { initialStep?: LoginStep }) {
+export function LoginOtp({ still = false, initialStep = "phone" }: { initialStep?: LoginStep; /** Freeze timers — storyboards and visual review show the state as-is. */ still?: boolean }) {
   const [step, setStep] = useState<LoginStep>(initialStep);
   const [seconds, setSeconds] = useState(24);
 
   useEffect(() => {
-    if (step !== "otp-verifying") return;
+    if (still || step !== "otp-verifying") return;
     const t = setTimeout(() => setStep("done"), 600);
     return () => clearTimeout(t);
-  }, [step]);
+  }, [step, still]);
 
   useEffect(() => {
-    if (step !== "otp" || seconds === 0) return;
+    if (still || step !== "otp" || seconds === 0) return;
     const t = setTimeout(() => setSeconds((s) => s - 1), 1000);
     return () => clearTimeout(t);
-  }, [step, seconds]);
+  }, [step, seconds, still]);
 
   if (step === "done") {
     return (
@@ -51,7 +51,7 @@ export function LoginOtp({ initialStep = "phone" }: { initialStep?: LoginStep })
         }
         overlay={
           <SnackbarSlot>
-            <Snackbar type="Success" message={`Logged in as +91 ${NUMBER}`} dismissible />
+            <Snackbar type="Success" leadingIcon={false} message={`Logged in as +91 ${NUMBER}`} dismissible />
           </SnackbarSlot>
         }
       >
@@ -132,7 +132,10 @@ export function LoginOtp({ initialStep = "phone" }: { initialStep?: LoginStep })
         </Stack>
         <Stack gap={8}>
           {/* Re-mount per step: the OTP cells are uncontrolled (see GAP-02 in the recipe doc). */}
-          <InputField key={step} type="6 digit OTP" state={otpState} digits={digits} />
+          {/* GAP-07: 6 cells × 44 + 5 × 16 gap = 344px > the 328px content box; the row takes 8px margins until the DS fixes it. */}
+          <div style={{ margin: "0 calc(-1 * var(--space-8))" }}>
+            <InputField key={step} type="6 digit OTP" state={otpState} digits={digits} />
+          </div>
           {otpState === "error" ? (
             <Text variant="meta" tone="error" role="alert">That code didn't match. Check the SMS and try again.</Text>
           ) : null}
