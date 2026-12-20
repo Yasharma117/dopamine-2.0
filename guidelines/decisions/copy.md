@@ -25,6 +25,8 @@ Proper nouns keep capitals (Care Plan, Tata 1mg). ALL CAPS only where the compon
 ## CPY-03 · Numbers beat adjectives
 `severity: warn` · `reviewer: copy`
 
+**Rule.** Replace adjectives with the number they stand for: time, amount, count or percentage.
+
 | ✅ Do | ❌ Don't |
 |---|---|
 | "Arrives by 9 PM today" | "Super-fast delivery" |

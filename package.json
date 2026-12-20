@@ -33,7 +33,8 @@
     "ds:check": "tsx packages/quality/src/cli.ts",
     "ds:eval": "tsx packages/quality/src/briefs.ts",
     "test:quality": "node --import tsx --test tests/quality.test.mts",
-    "ds:measure": "tsx packages/quality/src/measure.ts"
+    "ds:measure": "tsx packages/quality/src/measure.ts",
+    "ds:learn": "tsx packages/quality/src/learn.ts"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

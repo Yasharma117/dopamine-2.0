@@ -51,7 +51,10 @@ function record(reports: Report[], mode: string) {
   writeFileSync(join(OUT, "latest.json"), JSON.stringify(reports, null, 2));
   const counts: Record<string, number> = {};
   for (const r of reports) for (const f of r.findings) if (f.severity !== "info") counts[f.rule] = (counts[f.rule] ?? 0) + 1;
-  appendFileSync(join(OUT, "history.jsonl"), JSON.stringify({ at: new Date().toISOString(), mode, files: reports.length, failing: reports.filter((r) => !r.pass).length, rules: counts }) + "\n");
+  const suppressed: Record<string, number> = {};
+  for (const r of reports) for (const s of r.suppressions ?? []) suppressed[s.rule] = (suppressed[s.rule] ?? 0) + 1;
+  const failingFiles = reports.filter((r) => !r.pass).map((r) => r.file);
+  appendFileSync(join(OUT, "history.jsonl"), JSON.stringify({ at: new Date().toISOString(), mode, files: reports.length, failing: failingFiles.length, failingFiles, rules: counts, suppressed }) + "\n");
 }
 
 async function main() {

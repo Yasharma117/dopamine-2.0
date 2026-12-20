@@ -83,11 +83,14 @@ export function parseTsx(src: string): ParsedFile {
     i++;
   }
 
+  const commentStartByEnd = new Map<number, number>(); // so look-behind can step over comments
+
   function skipComment(): boolean {
     if (src[i] === "/" && src[i + 1] === "/") {
       const s = i;
       while (i < src.length && src[i] !== "\n") i++;
       comments.push({ text: src.slice(s, i), line: lineAt(s), end: i });
+      commentStartByEnd.set(i, s);
       return true;
     }
     if (src[i] === "/" && src[i + 1] === "*") {
@@ -95,6 +98,7 @@ export function parseTsx(src: string): ParsedFile {
       const e = src.indexOf("*/", i + 2);
       i = e === -1 ? src.length : e + 2;
       comments.push({ text: src.slice(s, i), line: lineAt(s), end: i });
+      commentStartByEnd.set(i, s);
       return true;
     }
     return false;
@@ -102,7 +106,12 @@ export function parseTsx(src: string): ParsedFile {
 
   function prevSignificant(pos: number): { ch: string; word: string } {
     let k = pos - 1;
-    while (k >= 0 && /\s/.test(src[k])) k--;
+    for (;;) {
+      while (k >= 0 && /\s/.test(src[k])) k--;
+      const start = commentStartByEnd.get(k + 1);
+      if (start === undefined) break;
+      k = start - 1; // a comment is whitespace to the grammar: `return ( // note \n <div>` is still JSX
+    }
     const ch = k >= 0 ? src[k] : "";
     let w = "";
     if (ID_CHAR.test(ch)) {

@@ -45,6 +45,8 @@ spam it and receive three codes, then enter the wrong one).
 ## FRM-04 · Radio for one-of-few, Checkbox for any-of, Toggle for instant settings
 `severity: warn` · `reviewer: ux`
 
+**Rule.** Choose the control by the shape of the choice, not by how it looks.
+
 | Need | Use | Not |
 |---|---|---|
 | Exactly one of 2–6 visible options | `Radio` | dropdown, chips |

@@ -5,6 +5,8 @@
 ## NAV-01 · Pick the PageHeader by where the user is in the app
 `severity: warn` · `check: api/invalid-value` · `reviewer: ux`
 
+**Rule.** The header variant follows the screen's place in the app, so users always know where they are and what back does.
+
 | Screen | `PageHeader usage` |
 |---|---|
 | Homepage | `Floating` or `Location` (location is the context for everything below) |

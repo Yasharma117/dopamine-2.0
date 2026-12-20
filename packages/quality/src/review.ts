@@ -37,6 +37,8 @@ export type Report = {
   scores: Record<Category | "overall", number>;
   pass: boolean;
   suppressed: number;
+  /** Each honoured suppression and its stated reason — the learner mines these for DS gaps and wrong rules. */
+  suppressions?: { rule: string; line: number; reason: string }[];
   skipped?: string;
 };
 
@@ -322,12 +324,16 @@ export function review(source: string, ctx: ReviewContext): Report {
   // ── Suppressions: `ds-quality-ignore-next-line <rule>[, <rule>]: <reason>` ───────────────
   let suppressed = 0;
   const ignores = parsed.comments
-    .map((c) => ({ line: c.line + (c.text.split("\n").length - 1) + 1, m: c.text.match(/ds-quality-ignore-next-line\s+([a-z0-9/,\s-]+?)(?::|\*\/|$)/) }))
+    .map((c) => ({ line: c.line + (c.text.split("\n").length - 1) + 1, m: c.text.match(/ds-quality-ignore-next-line\s+([a-z0-9/,\s-]+?)(?::|\*\/|$)/), reason: (c.text.split(/ds-quality-ignore-next-line[^:]*:/)[1] ?? "").replace(/\*\/\s*$/, "").trim() }))
     .filter((x) => x.m);
+  const suppressions: { rule: string; line: number; reason: string }[] = [];
   const kept = findings.filter((f) => {
-    const hit = ignores.some((ig) => (ig.line === f.line || ig.line + 1 === f.line) && ig.m![1].split(/[,\s]+/).some((r) => r && (r === f.rule || f.rule.startsWith(r.replace(/\*$/, "")))));
-    if (hit) suppressed++;
-    return !hit;
+    const ig = ignores.find((ig) => (ig.line === f.line || ig.line + 1 === f.line) && ig.m![1].split(/[,\s]+/).some((r) => r && (r === f.rule || f.rule.startsWith(r.replace(/\*$/, "")))));
+    if (ig) {
+      suppressed++;
+      suppressions.push({ rule: f.rule, line: f.line, reason: ig.reason });
+    }
+    return !ig;
   });
 
   if (parsed.error) kept.push({ rule: "parse", decision: "—", category: "api", severity: "info", message: `Partial parse: ${parsed.error}. JSX checks after this point were skipped.`, line: 0 });
@@ -338,7 +344,7 @@ export function review(source: string, ctx: ReviewContext): Report {
     const k = `${f.line}|${f.rule}|${f.message}`;
     return seen.has(k) ? false : (seen.add(k), true);
   });
-  return { file, findings: unique, scores: score(unique), pass: !unique.some((f) => f.severity === "error"), suppressed };
+  return { file, findings: unique, scores: score(unique), pass: !unique.some((f) => f.severity === "error"), suppressed, suppressions };
 }
 
 function score(findings: Finding[]): Report["scores"] {

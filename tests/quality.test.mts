@@ -2,7 +2,7 @@
 // findings the checker must produce (`// expect: rule, rule …` or `// expect: none`). A rule change
 // that loses a catch, or adds a false positive, fails here. Run: npm run test:quality
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { review, RULES } from "../packages/quality/src/review.ts";
@@ -46,4 +46,33 @@ test("recipes and patterns pass the gate (they are the reference — they must b
       assert.ok(r.pass, `${dir}/${f}:\n${r.findings.map((x) => `L${x.line} ${x.rule}: ${x.message}`).join("\n")}`);
     }
   }
+});
+
+test("decision files parse: unique IDs, valid severity, every check exists", async () => {
+  const { parseDecisions } = await import("../packages/quality/src/decisions.ts");
+  const dir = join(ROOT, "guidelines/decisions");
+  const all = readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "README.md").flatMap((f) => parseDecisions(f.replace(/\.md$/, ""), readFileSync(join(dir, f), "utf8")));
+  assert.ok(all.length >= 70, `expected the full rulebook, got ${all.length}`);
+  const ids = all.map((d) => d.id);
+  assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], "duplicate decision IDs");
+  for (const d of all) {
+    assert.ok(["error", "warn", "info", "retired"].includes(d.severity), `${d.id} severity "${d.severity}"`);
+    assert.ok(d.body.includes("**Rule.**"), `${d.id} has no **Rule.** line`);
+    if (d.check && !d.check.startsWith("layout/")) assert.ok(RULES[d.check], `${d.id} cites unknown check ${d.check}`);
+  }
+});
+
+test("every GAP id cited in code is documented in the feedback inbox", () => {
+  const inbox = readFileSync(join(ROOT, "guidelines/feedback/INBOX.md"), "utf8");
+  const documented = new Set(inbox.match(/^### (GAP-\d+)/gm)?.map((h) => h.slice(4)));
+  const cited = new Set<string>();
+  const walk = (d: string) => {
+    for (const n of readdirSync(d)) {
+      const p = join(d, n);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (/\.(tsx?|mdx?)$/.test(n)) for (const g of readFileSync(p, "utf8").match(/GAP-\d+/g) ?? []) cited.add(g);
+    }
+  };
+  ["packages/ui/src", "guidelines/recipes", "guidelines/decisions"].forEach((d) => walk(join(ROOT, d)));
+  assert.deepEqual([...cited].filter((g) => !documented.has(g)).sort(), []);
 });

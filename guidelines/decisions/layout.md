@@ -43,6 +43,8 @@ borders around every card in a list.
 ## LAY-04 · Vertical rhythm: 16 between blocks, 8 within a block, 4 for text pairs
 `severity: warn` · `reviewer: layout`
 
+**Rule.** Space encodes relationship: the closer two things are related, the less space between them.
+
 | Relationship | Space |
 |---|---|
 | Title ↔ its subtitle / meta | `--space-4` |
