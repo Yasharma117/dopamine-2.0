@@ -23,7 +23,7 @@ function RxStatus({ step, onRetry }: { step: RxStep; onRetry: () => void }) {
   if (step === "failed") {
     return (
       <Stack gap={8}>
-        <Text variant="bodyStrong" tone="error" role="alert">Upload didn't finish</Text>
+        <Text variant="bodyStrong" tone="error" role="alert">{"Upload didn't finish"}</Text>
         <Text variant="meta" tone="secondary">Your photo is still on your phone. Check your connection and try again.</Text>
         <div>
           <Button type="Outline" state="Primary" size="Medium" onClick={onRetry}>Retry upload</Button>

@@ -84,7 +84,7 @@ export function LoginOtp({ still = false, initialStep = "phone" }: { initialStep
         <Stack gap={24} inset top={24}>
           <Stack gap={4}>
             <Text as="h1" variant="title">Enter your mobile number</Text>
-            <Text tone="secondary">We'll send a 6-digit code by SMS.</Text>
+            <Text tone="secondary">{"We'll send a 6-digit code by SMS."}</Text>
           </Stack>
           <InputField
             type="Field with CTA logo"
@@ -137,7 +137,7 @@ export function LoginOtp({ still = false, initialStep = "phone" }: { initialStep
             <InputField key={step} type="6 digit OTP" state={otpState} digits={digits} />
           </div>
           {otpState === "error" ? (
-            <Text variant="meta" tone="error" role="alert">That code didn't match. Check the SMS and try again.</Text>
+            <Text variant="meta" tone="error" role="alert">{"That code didn't match. Check the SMS and try again."}</Text>
           ) : null}
         </Stack>
         {seconds > 0 ? (

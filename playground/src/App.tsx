@@ -71,7 +71,7 @@ function Home() {
       <h1>Render the design system as React — from source</h1>
       <p>
         Every Storybook story ({stories.length}) and every screen in <code>playground/src/screens/</code> renders here as live
-        React, with its code and the quality checker's verdict beside it. Edit a file and it hot-reloads.
+        React, with its code and the quality checker’s verdict beside it. Edit a file and it hot-reloads.
       </p>
       <h2>Start with a flow</h2>
       <ul>{recipes.map((r) => <li key={r.id}><a href={`#/story/${r.id}`}>{r.title.replace("Recipes/", "")}</a></li>)}</ul>
@@ -79,7 +79,7 @@ function Home() {
       <ol>
         <li>Create <code>playground/src/screens/&lt;id&gt;.tsx</code> exporting a component (default or named). Import from <code>@dopamine2.0/ui</code>.</li>
         <li>Open <code>#/screen/&lt;id&gt;</code>. The quality panel re-checks on every save.</li>
-        <li>Measure it: <code>npm run ds:measure -- --url "http://localhost:5173/#/render/screens/&lt;id&gt;"</code></li>
+        <li>Measure it: <code>{'npm run ds:measure -- --url "http://localhost:5173/#/render/screens/<id>"'}</code></li>
         <li>Score it against a design brief: <code>npm run ds:eval -- &lt;id&gt;</code></li>
       </ol>
       {screens.length ? <p>Screens: {screens.map((s) => <a key={s.id} className="pg-chip" href={`#/screen/${s.id}`}>{s.id}</a>)}</p> : null}
@@ -89,14 +89,17 @@ function Home() {
 
 function StoryView({ id }: { id: string }) {
   const story = stories.find((s) => s.id === id);
-  const [source, setSource] = useState("");
+  const [loaded, setLoaded] = useState<{ id: string; text: string } | null>(null);
   useEffect(() => {
-    setSource("");
-    story?.source().then(setSource);
+    let live = true;
+    story?.source().then((text) => live && setLoaded({ id: story.id, text }));
+    return () => void (live = false);
   }, [story]);
+  const source = loaded?.id === id ? loaded.text : "";
   if (!story) return <p>No story “{id}”.</p>;
   return (
     <Workbench
+      key={story.id}
       title={story.title}
       subtitle={story.name}
       file={story.file}
@@ -113,7 +116,7 @@ function StoryView({ id }: { id: string }) {
 function ScreenView({ id }: { id: string }) {
   const screen = screens.find((s) => s.id === id);
   if (!screen) return <p>No screen “{id}”. Create <code>playground/src/screens/{id}.tsx</code>.</p>;
-  return <Workbench title="Screen" subtitle={screen.id} file={screen.file} source={screen.source} Component={screen.Component} phone bare={`#/render/screens/${screen.id}`} />;
+  return <Workbench key={screen.id} title="Screen" subtitle={screen.id} file={screen.file} source={screen.source} Component={screen.Component} phone bare={`#/render/screens/${screen.id}`} />;
 }
 
 type WorkbenchProps = {
@@ -135,7 +138,7 @@ function Workbench({ title, subtitle, file, source, Component, play, phone, bare
   const [mount, setMount] = useState(0);
   const canvas = useRef<HTMLDivElement>(null);
   const report = useMemo(() => (source ? check(source, file) : null), [source, file]);
-  useEffect(() => setRun({ state: "idle" }), [Component]);
+  // Run state resets when the story changes because the parent keys <Workbench> by story id.
 
   const runPlay = async () => {
     if (!play || !canvas.current) return;

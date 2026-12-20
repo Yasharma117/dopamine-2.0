@@ -159,7 +159,7 @@ export const ErrorPlacement: Story = {
         <Mini header={<PageHeader usage="Dropdown" heading="Verify your number" subtitle="+91 98765 43210" />}>
           <Stack gap={8} inset top={24}>
             <div data-ds-bleed="GAP-07: DS OTP is 344px wide" style={{ margin: "0 calc(-1 * var(--space-8))" }}><InputField type="6 digit OTP" state="error" digits={["4", "8", "2", "9", "1", "7"]} /></div>
-            <Text variant="meta" tone="error">That code didn't match. Check the SMS and try again.</Text>
+            <Text variant="meta" tone="error">{"That code didn't match. Check the SMS and try again."}</Text>
           </Stack>
         </Mini>
       }

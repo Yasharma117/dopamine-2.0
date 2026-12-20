@@ -86,7 +86,7 @@ export function BookLabTest({ initialStep = "slot-empty" }: { initialStep?: LabS
           <Stack gap={8} inset>
             <Text variant="bodyStrong">All slots for today are booked</Text>
             <div>
-              <Button type="Outline" state="Primary" size="Medium" onClick={() => { setDate(1); setStep("slot-empty"); }}>See tomorrow's slots</Button>
+              <Button type="Outline" state="Primary" size="Medium" onClick={() => { setDate(1); setStep("slot-empty"); }}>{"See tomorrow's slots"}</Button>
             </div>
           </Stack>
         ) : (
