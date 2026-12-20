@@ -17,9 +17,10 @@ truth — do not guess component APIs, and do not guess design decisions either.
 4. **Check the decisions** — `get_decisions "<area or ID>"` (overlays, actions, feedback, forms,
    navigation, layout, copy, commerce-health, accessibility). Each rule has an ID (e.g. `OVL-02`),
    when it applies, when it fails, a ✅/❌ code pair and the why. Cite IDs when you choose a surface.
-5. **Preview** — `preview_component "<Name>"` / `preview_pattern "<name>"` return a render of every
-   variant: `format: "html"` (static, view as an artifact) or `format: "react"` (a runnable React
-   module). `scaffold_react_app` returns a Vite + React starter wired to the package.
+5. **Preview** — `preview_component "<Name>"` / `preview_pattern "<name>"` return every
+   variant **in React** by default: the readable story/screen source (importing from
+   `@dopamine2.0/ui`) plus a runnable module to show as a React artifact. `format: "html"` is a
+   static fallback for viewers that can't run React. `scaffold_react_app` returns a Vite + React starter wired to the package.
 6. **Tokens & setup** — `get_general_docs "install"`, `"theming-tokens"`, `"conventions"`;
    `get_tokens` for exact values.
 7. **Review before you say done** — `review_code` runs the same deterministic checker this repo's

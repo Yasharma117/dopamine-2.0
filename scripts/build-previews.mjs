@@ -6,6 +6,9 @@
 //           the file's stories with a story switcher. Interactive: recipe flows actually click
 //           through, sheets open, steppers count. Paste it into a React artifact or any React app.
 //
+// Plus, per story file, its readable React source (story + local screens, imports rewritten to
+// "@dopamine2.0/ui") in index.json `files`. React is the MCP's default format; html is the fallback.
+//
 // Both reference the design-system CSS through a placeholder that the MCP splices in at response
 // time, so the ~100KB stylesheet is stored once (data/previews/ds.css), not once per preview.
 //
@@ -125,6 +128,36 @@ writeFileSync(join(TMP, "react-shim.js"), `import * as React from "react"; expor
 const { createElement } = await import("react");
 const { renderToStaticMarkup } = await import("react-dom/server");
 
+// ── Readable React source ─────────────────────────────────────────────────────────────────────
+// The bundle above is for *running*. Agents and designers also need the code they can read, copy
+// and edit: the story file plus every local screen/kit file it pulls in, with imports of
+// design-system components rewritten to the package barrel, exactly as a consumer app writes them.
+const barrel = readFileSync(join(UI, "index.ts"), "utf8");
+const barrelModules = new Set([...barrel.matchAll(/from\s+"\.\/([^"]+?)(?:\.js)?"/g)].map((m) => join(UI, m[1])));
+barrelModules.add(join(UI, "index"));
+const resolveLocal = (from, spec) => {
+  const base = join(dirname(from), spec.replace(/\.js$/, ""));
+  for (const ext of [".tsx", ".ts"]) if (existsSync(base + ext)) return { base, file: base + ext };
+  return null;
+};
+function readableSource(storyFile) {
+  const files = {};
+  const visit = (file) => {
+    const key = relative(UI, file).split("\\").join("/");
+    if (key in files) return;
+    files[key] = ""; // reserve before recursing (import cycles)
+    files[key] = readFileSync(file, "utf8").replace(/(from\s+)"(\.{1,2}\/[^"?]+)"/g, (all, pre, spec) => {
+      const hit = resolveLocal(file, spec);
+      if (!hit) return all;
+      if (barrelModules.has(hit.base)) return `${pre}"@dopamine2.0/ui"`;
+      if (!/[\\/]generated[\\/]/.test(hit.file)) visit(hit.file); // generated asset data isn't reading material
+      return all;
+    });
+  };
+  visit(storyFile);
+  return files;
+}
+
 const index = [];
 let ok = 0;
 const failed = [];
@@ -152,7 +185,7 @@ for (const t of targets) {
     writeFileSync(join(OUT, t.kind, `${key}.html`), body);
     writeFileSync(join(OUT, t.kind, `${key}.js`), web.outputFiles[0].text);
     const storyIdBase = slug(title).replace(/-+/g, "-");
-    index.push({ kind: t.kind, key, title, source: rel, stories: m.stories.map((s) => s.name), showcase: m.stories[m.showcase]?.name, storyIds: m.stories.map((s) => `${storyIdBase}--${slug(s.name)}`), bytes: { html: body.length, react: web.outputFiles[0].text.length } });
+    index.push({ kind: t.kind, key, title, source: rel, stories: m.stories.map((s) => s.name), showcase: m.stories[m.showcase]?.name, storyIds: m.stories.map((s) => `${storyIdBase}--${slug(s.name)}`), files: readableSource(t.file), bytes: { html: body.length, react: web.outputFiles[0].text.length } });
     ok++;
   } catch (e) {
     failed.push(`${rel}: ${String(e.message ?? e).split("\n")[0]}`);

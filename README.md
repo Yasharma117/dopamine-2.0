@@ -44,12 +44,12 @@ Desktop, and Claude Code.
 - Source of truth: `scripts/generate-registry.mts` extracts real prop types from the TypeScript
   components, merges the curated manifest prose + spec retrieval keywords, and emits
   `packages/content/generated/registry.json` + an LLM knowledgebase (incl. decisions and recipes).
-  `scripts/build-previews.mjs` bundles every story file into static HTML *and* a live React module, and
+  `scripts/build-previews.mjs` bundles every story file into a live React module plus its readable React source (and a static HTML fallback), and
   `scripts/bundle-mcp.mjs` copies it all into the package (`data/`) and one `edge-bundle.json` for
   the Worker — so the local package and remote endpoint never drift.
 - Tools (17): `list_components`, `search_components`, `get_component_docs`, `list_patterns`,
   `get_pattern_docs`, `get_general_docs`, `get_tokens`, `get_agent_rules`, `preview_component`,
-  `preview_pattern` (both `format: html | react`), `list_decisions`, `get_decisions`, `list_recipes`,
+  `preview_pattern` (React source + runnable module by default; `format: "html"` for a static snapshot), `list_decisions`, `get_decisions`, `list_recipes`,
   `get_recipe`, `preview_recipe`, `review_code`, `scaffold_react_app`.
 - The remote `/mcp` endpoint is gated by a bearer token — `wrangler secret put MCP_TOKEN` (returns
   `503` until set). This repo ships `.mcp.json` (auto-discovered by Claude Code) and `AGENTS.md`.

@@ -16,7 +16,7 @@ export type Entry = {
   states: string[];
 };
 
-export type PreviewMeta = { kind: "components" | "patterns" | "recipes"; key: string; title: string; source: string; stories: string[]; storyIds: string[]; showcase?: string };
+export type PreviewMeta = { kind: "components" | "patterns" | "recipes"; key: string; title: string; source: string; stories: string[]; storyIds: string[]; showcase?: string; files?: Record<string, string> };
 
 export type McpData = {
   registry: Entry[];
@@ -53,7 +53,7 @@ const absolutize = (html: string): string => html.replace(/(src|href)="\/(assets
 
 export const GENERAL_TOPICS = ["install", "theming-tokens", "conventions"] as const;
 const TOKEN_CATEGORIES = ["base", "semantic", "component", "space", "radius", "layout", "font", "shadow"] as const;
-const FORMAT = { type: "string", enum: ["html", "react"], description: "html (default): static render to view as an HTML artifact. react: an interactive ES module (only `react` imported) whose default export renders every story with a switcher — use as a React artifact or drop into any React app." };
+const FORMAT = { type: "string", enum: ["react", "html"], description: "react (default): the readable React source (story + screens, importing from @dopamine2.0/ui) AND a runnable, self-contained ES module (only `react` imported) whose default export renders every story with a switcher — render it as a React artifact or drop it into any React app. html: a static, non-interactive snapshot, only for viewers that cannot run React." };
 const CSS_PLACEHOLDER = "__DOPAMINE2_CSS__";
 
 export const TOOL_DEFS: ToolDef[] = [
@@ -83,12 +83,12 @@ export const TOOL_DEFS: ToolDef[] = [
   { name: "get_agent_rules", description: "Returns AGENTS.md — the rules to drop into a project so agents build with Dopamine2.0 correctly.", inputSchema: noArgs },
   {
     name: "preview_component",
-    description: "Render one component's Storybook stories (every Figma variant) to view in-chat — as a static HTML artifact, or as live React code that renders and responds to clicks.",
+    description: "Render one component's Storybook stories (every Figma variant) in React: the readable story source (imports from @dopamine2.0/ui) plus a runnable module to show as a React artifact. format \"html\" gives a static snapshot instead.",
     inputSchema: { type: "object", properties: { name: { type: "string", description: "Component name or slug." }, format: FORMAT }, required: ["name"], additionalProperties: false }
   },
   {
     name: "preview_pattern",
-    description: "Render a composed pattern (e.g. cart-checkout) to view in-chat — static HTML or live React.",
+    description: "Render a composed pattern (e.g. cart-checkout) in React: its readable screen source plus a runnable module. format \"html\" gives a static snapshot.",
     inputSchema: { type: "object", properties: { name: { type: "string" }, format: FORMAT }, required: ["name"], additionalProperties: false }
   },
   {
@@ -113,7 +113,7 @@ export const TOOL_DEFS: ToolDef[] = [
   },
   {
     name: "preview_recipe",
-    description: "Render a recipe: html = the storyboard of every step side by side; react = the live, clickable flow plus the storyboard.",
+    description: "Render a recipe in React: the readable flow source (screen + kit) and a runnable module with the live, clickable flow and the storyboard. format \"html\" gives the static storyboard.",
     inputSchema: { type: "object", properties: { name: { type: "string" }, format: FORMAT }, required: ["name"], additionalProperties: false }
   },
   {
@@ -146,20 +146,31 @@ export function createHandlers(data: McpData): Record<string, Handler> {
     const mod = data.reactPreviews?.[`${kind}/${key}`];
     return mod ? absolutize(mod.split(JSON.stringify(CSS_PLACEHOLDER)).join(JSON.stringify(css))) : undefined;
   };
+  const sourceBlock = (m: PreviewMeta | undefined) => {
+    const files = Object.entries(m?.files ?? {});
+    if (!files.length) return "";
+    return (
+      `## React source\nWhat Storybook renders, as you would write it in an app: DS components import from \`@dopamine2.0/ui\`; local screen/kit files follow. Copy, edit and compose from this.\n\n` +
+      files.map(([path, code]) => `\`packages/ui/src/${path}\`\n\`\`\`tsx\n${code.trimEnd()}\n\`\`\``).join("\n\n") +
+      "\n\n"
+    );
+  };
   const renderPreview = (kind: PreviewMeta["kind"], key: string, label: string, html: string | undefined, format: unknown, live?: string): ToolResult => {
     const m = meta(kind, key);
     const liveLine = live ? `> View live: ${live}\n` : "";
     const storiesLine = m ? `> Stories: ${m.stories.join(" · ")}${m.showcase ? ` (showing: ${m.showcase})` : ""} · source: \`${m.source}\`\n` : "";
-    if (format === "react") {
-      const mod = reactModule(kind, key);
-      if (!mod) return err(`No React preview bundled for "${label}". Rebuild with scripts/build-previews.mjs, or use format "html".`);
-      return text(
-        `${liveLine}${storiesLine}\nLive React preview of **${label}** — a self-contained ES module (design-system code and CSS inlined; only \`react\` is imported). ` +
-          `Render it as a React artifact as-is, or save it as \`Preview.js\` and \`<Preview />\` in any React 18+ app. The buttons at the top switch stories; flows are interactive.\n\n\`\`\`jsx\n${mod}\n\`\`\``
-      );
-    }
-    if (!html) return err(`No preview bundled for "${label}".`);
-    return text(`${liveLine}${storiesLine}\nRendered preview of **${label}**${m?.showcase ? ` (${m.showcase})` : ""}. Ask for \`format: "react"\` for a live, clickable version.\n\n\`\`\`html\n${asPage(label, html)}\n\`\`\``);
+    const htmlResult = (note = "") => {
+      if (!html) return err(`No preview bundled for "${label}".`);
+      return text(`${liveLine}${storiesLine}${note}\nStatic HTML snapshot of **${label}**${m?.showcase ? ` (${m.showcase})` : ""}: not interactive. Omit \`format\` for the React source and a live React module.\n\n\`\`\`html\n${asPage(label, html)}\n\`\`\``);
+    };
+    if (format === "html") return htmlResult();
+    const mod = reactModule(kind, key);
+    if (!mod) return htmlResult(`> No React module bundled for "${label}" (rebuild with scripts/build-previews.mjs); falling back to HTML.\n`);
+    return text(
+      `${liveLine}${storiesLine}\n# ${label} — React\n\n${sourceBlock(m)}` +
+        `## Runnable module\nSelf-contained ES module (design-system code and CSS inlined; only \`react\` is imported). Render it as a React artifact as-is, ` +
+        `or save it as \`Preview.js\` and \`<Preview />\` in any React 18+ app. The buttons at the top switch stories; flows are interactive.\n\n\`\`\`jsx\n${mod}\n\`\`\``
+    );
   };
   const storyUrl = (id?: string) => (id ? `${SITE_URL}/storybook/iframe.html?id=${id}` : undefined);
   const decisions = data.decisions ?? [];

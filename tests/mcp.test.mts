@@ -34,20 +34,32 @@ test("MCP tools", { skip: built ? false : "MCP data not built — run npm run pr
     const list = call("list_recipes").text;
     for (const r of ["login-otp", "search-to-cart", "apply-coupon", "select-address", "upload-prescription", "book-lab-test"]) assert.match(list, new RegExp(r));
     assert.match(call("get_recipe", { name: "coupon" }).text, /Copy deck/i);
-    const html = call("preview_recipe", { name: "login-otp" }).text;
+    const html = call("preview_recipe", { name: "login-otp", format: "html" }).text;
     assert.match(html, /```html\n<!doctype html>/);
     assert.match(html, /--semantic-color-/, "CSS spliced into the page");
-    const react = call("preview_recipe", { name: "login-otp", format: "react" }).text;
-    assert.match(react, /```jsx\n/);
-    assert.doesNotMatch(react, /__DOPAMINE2_CSS__/, "CSS placeholder replaced");
-    assert.match(react, /from"react"|from "react"/);
-    assert.doesNotMatch(react, /from\s*"(?!react")[^"]+"/, "only react is imported");
+    const react = call("preview_recipe", { name: "login-otp" }).text; // React is the default
+    const mod = react.match(/```jsx\n([\s\S]*?)\n```/)?.[1] ?? "";
+    assert.ok(mod.length > 1000, "runnable module present");
+    assert.doesNotMatch(mod, /__DOPAMINE2_CSS__/, "CSS placeholder replaced");
+    assert.match(mod, /from"react"|from "react"/);
+    assert.doesNotMatch(mod, /from\s*"(?!react")[^"]+"/, "module imports only react");
+    // Readable source: the story, the screen and the kit, written the way a consumer app writes them.
+    assert.match(react, /## React source/);
+    assert.match(react, /`packages\/ui\/src\/recipes\/LoginOtp\.tsx`\n```tsx/);
+    assert.match(react, /`packages\/ui\/src\/recipes\/kit\.tsx`/);
+    assert.match(react, /from "@dopamine2\.0\/ui"/);
+    assert.doesNotMatch(react, /```tsx[\s\S]*?from "\.\.\/(index|Button|Icon)(\.js)?"/, "DS imports rewritten to the barrel");
   });
 
-  await t.test("component + pattern previews in both formats", () => {
-    assert.match(call("preview_component", { name: "Button" }).text, /<!doctype html>/);
-    assert.match(call("preview_component", { name: "Button", format: "react" }).text, /export\s*\{|export default/);
-    assert.match(call("preview_pattern", { name: "cart-checkout", format: "react" }).text, /```jsx/);
+  await t.test("component + pattern previews: React by default, HTML on request", () => {
+    const button = call("preview_component", { name: "Button" }).text;
+    assert.match(button, /```tsx\n[\s\S]*import \{[^}]*Button[^}]*\} from "@dopamine2\.0\/ui"/, "readable story source");
+    assert.match(button, /```jsx\n[\s\S]*(export\s*\{|export default)/, "runnable module");
+    assert.doesNotMatch(button, /<!doctype html>/);
+    assert.match(call("preview_component", { name: "Button", format: "html" }).text, /<!doctype html>/);
+    const pattern = call("preview_pattern", { name: "cart-checkout" }).text;
+    assert.match(pattern, /`packages\/ui\/src\/patterns\/CartCheckout\.tsx`/);
+    assert.match(pattern, /```jsx/);
   });
 
   await t.test("review_code catches a nested sheet and a hallucinated prop", () => {

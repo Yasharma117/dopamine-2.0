@@ -2,7 +2,7 @@
 
 MCP server that lets any Claude surface **discover, decide, build, preview and review** Dopamine2.0
 UI. It serves the component registry and docs, the design-decision rules, end-to-end workflow
-recipes, tokens, previews of every Storybook story (static HTML *or* live React), the same quality
+recipes, tokens, previews of every Storybook story in React (readable source + a live module; static HTML only on request), the same quality
 checker the repo's gate runs, and a React app scaffold.
 
 Ships two ways from one `npm run build` (at the repo root), both serving the **same 17 tools** from
@@ -22,10 +22,10 @@ the same generated source of truth:
 | `get_general_docs(topic)` | install · theming-tokens · conventions. |
 | `get_tokens(category?)` | Design token values. |
 | `get_agent_rules` | AGENTS.md rules to drop into a consuming project. |
-| `preview_component(name, format?)` / `preview_pattern(name, format?)` | Every story of a component/pattern. `html` (default): static render to view as an artifact. `react`: a self-contained ES module (DS code + CSS inlined, only `react` imported) whose default export renders every story with a switcher — use it as a React artifact or in any React app. |
+| `preview_component(name, format?)` / `preview_pattern(name, format?)` | Every story of a component/pattern, **in React by default**: the readable source (story + local screens, DS imports rewritten to `@dopamine2.0/ui`) plus a self-contained ES module (DS code + CSS inlined, only `react` imported) whose default export renders every story with a switcher — use it as a React artifact or in any React app. `format: "html"`: a static, non-interactive snapshot. |
 | `list_decisions` / `get_decisions(query)` | Design decision rules by ID (OVL-02 …): use when / fails when / ✅ ❌ code / why. Query by area, IDs or a question ("sheet or page?"). |
 | `list_recipes` / `get_recipe(name)` | End-to-end workflows: steps + surface per step, state matrix, copy deck, anti-patterns agents produce, DS gaps. |
-| `preview_recipe(name, format?)` | `html`: the storyboard of every step. `react`: the live, clickable flow. |
+| `preview_recipe(name, format?)` | React (default): the flow's source (screen + kit) and the live, clickable flow. `html`: the static storyboard. |
 | `review_code(code)` | The deterministic quality checker (API, tokens, overlays, CTAs, copy, a11y) → findings citing decision IDs, with fixes. |
 | `scaffold_react_app` | A Vite + React app wired to `@dopamine2.0/ui` with a real starting screen, AGENTS.md and MCP config. |
 
