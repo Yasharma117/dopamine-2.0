@@ -1,0 +1,17 @@
+{
+  "name": "ds-harness",
+  "owner": { "name": "Dopamine2.0 design system team" },
+  "metadata": {
+    "description": "ds-harness: make a design system something AI agents can design with, and keep it that way."
+  },
+  "plugins": [
+    {
+      "name": "ds-harness",
+      "source": "./packages/harness/plugin",
+      "description": "Skills to design a screen, gate its quality with five independent reviewers, grow the system and learn from feedback; plus the design-quality edit hook. Pair with `npx ds-harness init` in your repo.",
+      "version": "0.1.0",
+      "category": "design",
+      "keywords": ["design-system", "ui", "quality", "accessibility"]
+    }
+  ]
+}

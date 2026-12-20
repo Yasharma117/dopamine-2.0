@@ -1,0 +1,55 @@
+{
+  "name": "core",
+  "version": "0",
+  "builtFrom": "Dopamine2.0 (adopter #1)",
+  "areas": [
+    {
+      "file": "accessibility.md",
+      "prefix": "A11Y",
+      "title": "Accessibility",
+      "rules": 6
+    },
+    {
+      "file": "actions.md",
+      "prefix": "ACT",
+      "title": "Actions & CTAs",
+      "rules": 10
+    },
+    {
+      "file": "copy.md",
+      "prefix": "CPY",
+      "title": "Content & copy",
+      "rules": 9
+    },
+    {
+      "file": "feedback.md",
+      "prefix": "FDB",
+      "title": "Feedback & system states",
+      "rules": 8
+    },
+    {
+      "file": "forms.md",
+      "prefix": "FRM",
+      "title": "Forms, input & selection",
+      "rules": 8
+    },
+    {
+      "file": "layout.md",
+      "prefix": "LAY",
+      "title": "Layout, spacing & alignment",
+      "rules": 9
+    },
+    {
+      "file": "navigation.md",
+      "prefix": "NAV",
+      "title": "Navigation & wayfinding",
+      "rules": 6
+    },
+    {
+      "file": "overlays.md",
+      "prefix": "OVL",
+      "title": "Overlays & surfaces",
+      "rules": 11
+    }
+  ]
+}

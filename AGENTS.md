@@ -38,26 +38,58 @@ truth — do not guess component APIs, and do not guess design decisions either.
 - Design every state: loading, empty, error, offline, success. Errors sit next to their cause.
 - ESM only; React 18+.
 
-## Working in this repository
-- **Design like a designer**: for any screen or flow, follow `.claude/skills/ds-design-screen`.
-  Job → nearest recipe (`guidelines/recipes/`) → surface per step → state matrix → copy deck →
-  compose → story. Decisions live in `guidelines/decisions/`; Storybook shows them visually under
-  **Recipes** (storyboards) and **Decisions → Do & Don't gallery**.
-- **Quality gate — independent, every time.** After creating or changing any component, pattern,
-  recipe or screen, run the `ds-quality-gate` skill before reporting the work as done. It runs:
-  - `npm run ds:check` — deterministic checker (also runs automatically on every Write/Edit via the
-    PostToolUse hook in `.claude/settings.json`; exit 2 means fix before continuing);
-  - `npm run ds:measure -- <story ids>` — renders at 360px and measures overflow, tap targets,
-    truncation, alignment;
-  - the reviewer council in `.claude/agents/` — `ds-copy-reviewer`, `ds-code-reviewer`,
-    `ds-layout-reviewer`, `ds-ux-reviewer`, `ds-a11y-reviewer` — in parallel, read-only.
-  Max 3 fix iterations; what's left goes to the feedback inbox.
-- **Suppressions must explain themselves**: `// ds-quality-ignore-next-line <rule>: <reason + GAP id>`;
-  a deliberate layout bleed uses `data-ds-bleed="<reason>"`.
-- **Feedback loop**: when you hit a judgement call the rules don't cover, a rule that's wrong, or a
-  DS component limitation, capture it with `/ds-feedback` (→ `guidelines/feedback/INBOX.md`). A
-  human runs `/ds-learn` to promote inbox items into decision rules, eval fixtures and checks.
-  Never edit `guidelines/decisions/` silently from a feature task.
-- **Prototype fast**: `npm run playground` — a React app that renders every Storybook story and any
-  `playground/src/screens/<id>.tsx` live, with source. `npm run ds:eval` scores screens against the
-  design briefs in `evals/briefs/`.
+<!-- ds-harness:start — generated; edit harness.config.mjs or the design content, then run sync -->
+## Designing with Dopamine2.0
+
+Dopamine2.0 is the design system for Tata 1mg, shipped as `@dopamine2.0/ui`. You are expected to design
+like a product designer on this team, not just assemble components. The knowledge you need is in
+this repository, managed by ds-harness; read it, don't guess.
+
+| What | Where |
+|---|---|
+| Components and their real props | `packages/content/generated/registry.json` (extracted from TypeScript) · docs: `packages/content/generated/knowledgebase/components/{slug}.md` |
+| Decisions: patterns, anti-patterns, when each fails | `guidelines/decisions/` — areas: accessibility (A11Y), actions (ACT), commerce-health (COM), copy (CPY), feedback (FDB), forms (FRM), layout (LAY), navigation (NAV), overlays (OVL) |
+| Recipes: end-to-end flows (steps, surface per step, state matrix, copy deck, anti-patterns) | `guidelines/recipes/` — `apply-coupon`, `book-lab-test`, `login-otp`, `search-to-cart`, `select-address`, `upload-prescription` |
+| Known gaps and open lessons | `guidelines/feedback/INBOX.md` |
+| A summary of all of the above | `npm run -s ds -- context` |
+
+### Workflow for any screen or flow
+1. **Job first.** Who, what they're trying to get done, what they had before, what done looks like.
+2. **Nearest recipe** in `guidelines/recipes/`: build from it, not from scratch.
+3. **Surface per step** (page, Bottomsheet, Dialog, inline, Snackbar). Cite decision IDs.
+4. **State matrix:** loading, empty, error, offline, success, returning user.
+5. **Copy deck:** CTAs name the outcome; errors say how to fix; sentence case.
+6. **Compose** from `@dopamine2.0/ui` only. Import from the barrel; tokens for colour and spacing.
+7. **Story** for every screen, then the **quality gate** before you call it done.
+
+### Rules that are never optional
+- Import from `@dopamine2.0/ui`; use only documented props and their literal values.
+- Tokens for colour, spacing and radius; never raw values.
+- One primary action per surface; CTAs name the outcome ("Pay ₹442", not "Continue").
+- Bottomsheet = a short contextual choice. Keyboard, search, long scroll or several steps = a page.
+  Never open an overlay from an overlay. Dialog is for blocking decisions, never for success.
+- Every state designed; errors sit next to their cause.
+- A hand-rolled control needs a written reason (ACT-10).
+
+### Quality gate: independent, every time
+After creating or changing a component, pattern, recipe or screen, run the gate before reporting
+the work as done:
+- `npm run ds:check` — deterministic checks (API, tokens, UX, copy, a11y), each citing a decision ID.
+- `npm run ds:measure -- <story ids>` — renders at 360px; overflow, tap targets, truncation, alignment.
+- Reviewer council (copy, code, layout, UX, a11y), read-only, in parallel; up to 3 fix rounds.
+Suppressions explain themselves: `// ds-quality-ignore-next-line <rule>: <reason + GAP id>`; a
+deliberate layout bleed uses `data-ds-bleed="<reason + GAP id>"`.
+
+### Prototype and evaluate
+- `npm run playground` renders stories and any `playground/src/screens/<id>.tsx` live.
+- `npm run ds:eval` scores agent-built screens against the briefs in `evals/briefs/`.
+
+### Growing the system
+The design system grows through the same doors every time, so nothing lands undocumented:
+- New component → `npm run ds:add -- component <Name>` (doc + story stub; the registry picks up props).
+- New pattern or recipe → `npm run ds:add -- pattern <Name>` / `npm run ds:add -- recipe <slug> "<title>"`.
+- New rule → `npm run ds:add -- decision <area> "<title>"` (arrives `proposed`; a human adopts it).
+- A lesson, a rule that's wrong, a DS gap → `npm run ds:add -- feedback|gap "<title>"` (to the inbox).
+  Never edit `guidelines/decisions/` silently from a feature task; promotion is a human step.
+- `npm run ds:doctor` shows what is undocumented, unenforced or stale.
+<!-- ds-harness:end -->

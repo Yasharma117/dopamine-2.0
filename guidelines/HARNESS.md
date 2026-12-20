@@ -4,6 +4,9 @@ Components are the alphabet. This harness is the grammar, the editor and the mem
 agent (or a new designer) **how to decide**, shows **what good looks like end to end**, checks the
 work **independently**, and **learns** from every miss.
 
+It runs on [ds-harness](../packages/harness/README.md), the reusable framework extracted from it.
+Dopamine's specifics (roles, currency, house knowledge) live in [`harness.config.mjs`](../harness.config.mjs).
+
 ```
   KNOW                      MAKE                       CHECK                          LEARN
   ─────────────────────     ───────────────────────    ────────────────────────────   ─────────────────────

@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node_modules/.bin/tsx packages/quality/src/cli.ts --hook",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node_modules/.bin/tsx packages/harness/src/cli/main.ts check --hook; s=$?; if [ $s -ne 0 ] && [ $s -ne 2 ]; then echo \"ds-harness: the design-quality hook could not run (npm install?); this edit was not checked\" >&2; exit 2; fi; exit $s",
             "timeout": 30
           }
         ]
