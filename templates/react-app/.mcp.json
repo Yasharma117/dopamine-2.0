@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "dopamine2": {
+      "type": "http",
+      "url": "https://dopamine2-0.dopamine-ds.workers.dev/mcp",
+      "headers": { "Authorization": "Bearer ${DOPAMINE2_MCP_TOKEN}" }
+    }
+  }
+}

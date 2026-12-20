@@ -190,3 +190,30 @@ const noPrompts = registry.filter((r) => r.prompts.length === 0).map((r) => r.na
 console.log(`Registry: ${registry.length} components → packages/content/generated/registry.json`);
 console.log(`Props: ${registry.reduce((n, r) => n + r.props.length, 0)} total (${recovered} recovered from manifest for DOM-name collisions).`);
 if (noPrompts.length) console.log(`⚠ missing spec prompts (${noPrompts.length}): ${noPrompts.join(", ")}`);
+
+// ── Phase 3: design decisions + recipes (the "how to decide" layer) ─────────────────────────
+// Decisions are parsed from guidelines/decisions/*.md (machine format documented there) into
+// decisions.json; the markdown and the recipe docs are copied verbatim into the knowledgebase so
+// the MCP serves exactly what Storybook and the repo show.
+{
+  const { parseDecisions } = await import("../packages/quality/src/decisions.ts");
+  const { readdirSync } = await import("node:fs");
+  const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const DEC = join(ROOT, "guidelines/decisions");
+  const REC = join(ROOT, "guidelines/recipes");
+  const KB = join(OUT_DIR, "knowledgebase");
+  for (const d of ["decisions", "recipes"]) mkdirSync(join(KB, d), { recursive: true });
+
+  const areas = readdirSync(DEC).filter((f) => f.endsWith(".md") && f !== "README.md");
+  const decisions = areas.flatMap((f) => {
+    const md = readFileSync(join(DEC, f), "utf8");
+    writeFileSync(join(KB, "decisions", f), md);
+    return parseDecisions(f.replace(/\.md$/, ""), md);
+  });
+  writeFileSync(join(KB, "decisions", "README.md"), readFileSync(join(DEC, "README.md"), "utf8"));
+  writeFileSync(join(OUT_DIR, "decisions.json"), JSON.stringify(decisions, null, 2) + "\n");
+
+  const recipes = readdirSync(REC).filter((f) => f.endsWith(".md"));
+  for (const f of recipes) writeFileSync(join(KB, "recipes", f), readFileSync(join(REC, f), "utf8"));
+  console.log(`Decisions: ${decisions.length} rules in ${areas.length} areas → decisions.json · Recipes: ${recipes.length - 1} → knowledgebase/recipes/`);
+}

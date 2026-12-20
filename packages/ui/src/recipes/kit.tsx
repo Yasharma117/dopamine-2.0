@@ -117,7 +117,7 @@ export function Text({
   style?: CSSProperties;
 }) {
   return (
-    <Tag role={role} style={{ color: TONE[tone], fontFamily: "var(--font-family-body)", margin: 0, ...TEXT[variant], ...style }}>
+    <Tag role={role} style={{ color: TONE[tone], fontFamily: "var(--font-family-body), system-ui, sans-serif", margin: 0, ...TEXT[variant], ...style }}>
       {children}
     </Tag>
   );
