@@ -34,7 +34,7 @@ const shell: CSSProperties = {
 };
 const sticky: CSSProperties = { background: "var(--semantic-color-background-primary)", flex: "0 0 auto", position: "sticky", zIndex: 1 };
 const body: CSSProperties = { display: "flex", flexDirection: "column", flex: "1 1 auto", gap: "var(--space-16)", overflowY: "auto", paddingBottom: "var(--space-16)" };
-const dividerBand: CSSProperties = { background: "var(--base-color-cool-neutral-95)", height: 8 };
+const dividerBand: CSSProperties = { background: "var(--semantic-color-background-subtle)", height: 8 };
 
 export function CartCheckout() {
   return (

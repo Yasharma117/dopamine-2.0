@@ -54,3 +54,6 @@ next-env.d.ts
 
 # nested workspace deps
 **/node_modules/
+
+# design-quality run artefacts (history is mined by /ds-learn; keep it local)
+/.ds-quality/
