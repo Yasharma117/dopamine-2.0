@@ -41,7 +41,9 @@ function measureInPage(): (Omit<Finding, "frame"> & { frame: string })[] {
   const visible = (el: HTMLElement) => {
     const r = el.getBoundingClientRect();
     const cs = getComputedStyle(el);
-    return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) > 0;
+    // Screen-reader-only text (1px boxes, clip/clip-path) is hidden on purpose — never a layout finding.
+    const srOnly = r.width <= 1 || r.height <= 1 || (cs.clip !== "auto" && cs.clip !== "") || (cs.clipPath !== "none" && cs.clipPath !== "");
+    return r.width > 0 && r.height > 0 && !srOnly && cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) > 0;
   };
   // Nearest ancestor that clips horizontally and actually cuts this element off (not a scroller).
   const clippedBy = (el: HTMLElement, r: DOMRect, frameH: number): HTMLElement | null => {

@@ -9,4 +9,4 @@ export function Row({ onPick, name }: { onPick: () => void; name: string }) {
   );
 }
 
-export const clamp = (a: number) /* (trailing) */ <= 1 ? a : 0;
+export const clamp = (a: number) => (a /* (trailing) */ <= 1 ? a : 0);

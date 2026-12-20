@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { ActionBar, Button, PageHeader, SavingStrip, Snackbar, Stepper } from "@dopamine2.0/ui";
+import { ActionBar, Button, Icon, PageHeader, SavingStrip, Snackbar, Stepper } from "@dopamine2.0/ui";
 
 // A starting screen, not a demo: it follows the rules the design system's agents are held to —
 // one primary action that names its outcome (ACT-01/03), Stepper once an item is in the cart
@@ -10,6 +10,13 @@ const ITEMS: Item[] = [
   { id: "dolo", name: "Dolo 650 tablet", pack: "Strip of 15 tablets", price: 30, mrp: 34 },
   { id: "d3", name: "Vitamin D3 60K capsule", pack: "Strip of 4 capsules", price: 132, mrp: 160 }
 ];
+// GAP-18: Stepper ships without its ADD/−/+ glyphs. Pass them until the design system fixes it; copy
+// the SVGs from the DS repo's public/assets/dopamine/ into this app's public/assets/dopamine/.
+const stepperIcons = {
+  addIcon: <Icon className="ds-stepper__add-icon" src="/assets/dopamine/stepper-add.svg" />,
+  decrementIcon: <Icon className="ds-stepper__decrement-icon" src="/assets/dopamine/stepper-decrement.svg" />,
+  incrementIcon: <Icon className="ds-stepper__increment-icon" src="/assets/dopamine/stepper-increment.svg" />
+};
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 const screen: CSSProperties = {
@@ -19,7 +26,7 @@ const screen: CSSProperties = {
   fontFamily: "var(--font-family-body), system-ui, sans-serif",
   margin: "0 auto",
   maxWidth: 480,
-  minHeight: "100dvh"
+  minHeight: "100%"
 };
 const row: CSSProperties = {
   alignItems: "center",
@@ -61,7 +68,7 @@ export function App() {
               <p style={text("meta", "var(--semantic-color-content-secondary)")}>{item.pack}</p>
               <p style={text("body")}>{rupees(item.price)}</p>
             </div>
-            <Stepper quantity={qty[item.id] ?? 0} onQuantityChange={(n) => setItem(item, n)} helperText="" />
+            <Stepper {...stepperIcons} quantity={qty[item.id] ?? 0} onQuantityChange={(n) => setItem(item, n)} helperText="" />
           </div>
         ))}
       </main>

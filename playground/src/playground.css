@@ -1,0 +1,48 @@
+/* Playground chrome only — product UI uses the design system's tokens and components. */
+:root { color-scheme: light; }
+body { margin: 0; font-family: var(--font-family-body), system-ui, sans-serif; background: #f5f6f8; color: #101828; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.pg { display: grid; grid-template-columns: 300px 1fr; height: 100vh; }
+.pg-nav { overflow-y: auto; border-right: 1px solid #e4e7ec; background: #fff; padding: 16px 12px; font-size: 13px; }
+.pg-brand { display: block; font-weight: 700; font-size: 15px; color: inherit; text-decoration: none; margin: 0 4px 12px; }
+.pg-search { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #d0d5dd; border-radius: 8px; margin-bottom: 12px; font: inherit; }
+.pg-nav details { margin-bottom: 6px; }
+.pg-nav summary { cursor: pointer; font-weight: 600; padding: 6px 4px; }
+.pg-count { color: #667085; font-weight: 400; }
+.pg-link { display: block; padding: 5px 8px 5px 16px; border-radius: 6px; color: #344054; text-decoration: none; line-height: 1.3; }
+.pg-link:hover { background: #f2f4f7; }
+.pg-link.is-active { background: #101828; color: #fff; }
+.pg-main { overflow: auto; }
+.pg-home { max-width: 760px; padding: 40px; line-height: 1.55; }
+.pg-home h1 { font-size: 26px; margin: 0 0 8px; }
+.pg-work { padding: 20px 24px; }
+.pg-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
+.pg-head h1 { margin: 2px 0 4px; font-size: 20px; }
+.pg-eyebrow { color: #667085; font-size: 12px; }
+.pg-file { color: #667085; font-size: 12px; }
+.pg-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pg-btn { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid #101828; background: #101828; color: #fff; cursor: pointer; text-decoration: none; }
+.pg-btn--ghost { background: #fff; color: #101828; border-color: #d0d5dd; }
+.pg-btn:disabled { opacity: .6; cursor: progress; }
+.pg-chip { display: inline-block; font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid #d0d5dd; color: #101828; text-decoration: none; margin-right: 6px; background: #fff; }
+.pg-chip.is-active { background: #101828; color: #fff; border-color: #101828; }
+.pg-split { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 16px; align-items: start; }
+.pg-canvas { background: #fff; border: 1px solid #e4e7ec; border-radius: 12px; padding: 24px; overflow: auto; min-height: 400px; }
+.pg-phone { width: 360px; height: 780px; margin: 0 auto; border: 1px solid #e4e7ec; border-radius: 16px; overflow-x: hidden; overflow-y: auto; background: var(--semantic-color-background-primary); position: relative; }
+.pg-side { position: sticky; top: 0; background: #fff; border: 1px solid #e4e7ec; border-radius: 12px; max-height: calc(100vh - 120px); display: flex; flex-direction: column; }
+.pg-tabs { display: flex; border-bottom: 1px solid #e4e7ec; }
+.pg-tabs button { flex: 1; font: inherit; font-size: 13px; padding: 10px; background: none; border: 0; cursor: pointer; color: #667085; }
+.pg-tabs button[aria-selected="true"] { color: #101828; font-weight: 600; box-shadow: inset 0 -2px #101828; }
+.pg-code { margin: 0; padding: 16px; overflow: auto; font-size: 12px; line-height: 1.5; white-space: pre; }
+.pg-quality { padding: 16px; overflow: auto; font-size: 13px; }
+.pg-verdict { font-weight: 700; font-size: 15px; margin: 0 0 4px; }
+.pg-findings { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+.pg-findings li { border-left: 3px solid #d0d5dd; padding: 4px 0 4px 10px; line-height: 1.45; }
+.pg-findings li.is-error { border-color: #d92d20; }
+.pg-findings li.is-warn { border-color: #f79009; }
+.pg-tag { font-size: 11px; background: #f2f4f7; border-radius: 4px; padding: 1px 6px; }
+.pg-pill { font-size: 11px; border-radius: 999px; padding: 1px 7px; margin-left: 4px; }
+.is-ok { color: #067647; } .pg-pill.is-ok { background: #dcfae6; }
+.is-bad { color: #b42318; } .pg-pill.is-bad { background: #fee4e2; }
+.pg-note { margin: 0 0 12px; font-size: 13px; white-space: pre-wrap; }
+.pg-muted { color: #667085; }

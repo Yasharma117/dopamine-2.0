@@ -196,7 +196,7 @@ if (noPrompts.length) console.log(`⚠ missing spec prompts (${noPrompts.length}
 // decisions.json; the markdown and the recipe docs are copied verbatim into the knowledgebase so
 // the MCP serves exactly what Storybook and the repo show.
 {
-  const { parseDecisions } = await import("../packages/quality/src/decisions.ts");
+  const { parseDecisions } = await import("../packages/quality/src/decisions.js");
   const { readdirSync } = await import("node:fs");
   const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
   const DEC = join(ROOT, "guidelines/decisions");

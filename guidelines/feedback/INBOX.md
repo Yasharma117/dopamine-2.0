@@ -129,6 +129,12 @@ IDs: `GAP-NN` for design-system component gaps (they're cited in code comments, 
 **Workaround:** the checker's DEFAULT_COPY_TRAPS table forces screens to set them.
 **Proposal:** no copy defaults; required props or empty.
 
+### GAP-18 · Stepper ships without its ADD / − / + glyphs
+**kind:** ds-gap · **status:** open — **release blocker for consumers** · **raised:** 2026-12-20 by the playground (starter app) and the Search-to-cart recipe
+**Evidence:** `Stepper` has no default `addIcon`/`decrementIcon`/`incrementIcon`; without them the buttons render empty. Its own stories pass six `/assets/dopamine/stepper-*.svg` icons, and those SVGs are *not* in the package's inline icon set (`generated/icon-data.ts`), so a consuming app can't render the glyphs unless it hosts the DS repo's `public/assets/dopamine/`. The install guide says no asset hosting is needed, which is untrue for Stepper.
+**Workaround:** recipe kit `stepperIcons` (`packages/ui/src/recipes/kit.tsx`); the starter app passes the icons and tells you to copy the SVGs.
+**Proposal:** add the stepper SVGs to `scripts/generate-icon-data.mjs` and default every icon prop inside `Stepper` (same pattern as `DsIcon`). Then delete the workaround.
+
 ## Rules and judgement calls
 
 ### FB-01 · Pre-existing component stories fail axe (18 of 109 Storybook tests)
@@ -147,10 +153,10 @@ IDs: `GAP-NN` for design-system component gaps (they're cited in code comments, 
 **Evidence:** `packages/ui/src/patterns/ProductDetail.tsx` — footer clearance equal to the sticky bar's height, not a spacing step.
 **Proposal:** a `--layout-sticky-footer-height` token so clearance is derived, not typed.
 
-### FB-04 · Stepper's "Quantity" label truncates at 360px
-**kind:** ds-gap · **status:** open · **raised:** 2026-12-20 by `ds:measure` (CPY-08)
-**Evidence:** Recipes/Search to cart → storyboard frame 4.
-**Proposal:** check in the component at its smallest width; drop the label when `helperText=""`.
+### FB-04 · ~~Stepper's "Quantity" label truncates at 360px~~ (false positive)
+**kind:** false-positive · **status:** fixed · **raised:** 2026-12-20 by `ds:measure` (CPY-08)
+**Evidence:** the "Quantity" text is Stepper's screen-reader-only label (`.sr-only`, clipped on purpose). The measurer counted it as truncation.
+**Resolution:** `measure.ts` now skips visually-hidden elements (≤1px boxes, `clip`, `clip-path`). Logged in LEDGER.
 
 ### FB-05 · axe `color-contrast` is disabled in 43 stories with no stated reason
 **kind:** rule-change · **status:** open · **raised:** 2026-12-20 by `ds:learn` (suppression census)

@@ -9,8 +9,8 @@ const DATA = new URL("../packages/mcp/data/", import.meta.url).pathname;
 const built = existsSync(DATA + "previews/index.json") && existsSync(DATA + "decisions.json");
 
 test("MCP tools", { skip: built ? false : "MCP data not built — run npm run prerender:previews && npm run bundle:mcp" }, async (t) => {
-  const { loadData } = await import("../packages/mcp/src/data.node.ts");
-  const { createHandlers, TOOL_DEFS } = await import("../packages/mcp/src/tools.ts");
+  const { loadData } = await import("../packages/mcp/src/data.node.js");
+  const { createHandlers, TOOL_DEFS } = await import("../packages/mcp/src/tools.js");
   const h = createHandlers(loadData());
   const call = (name: string, args: Record<string, unknown> = {}) => {
     const r = h[name](args);

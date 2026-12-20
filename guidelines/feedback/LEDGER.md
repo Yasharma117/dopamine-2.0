@@ -12,3 +12,5 @@ an AGENTS.md line. This is the audit trail that says *why* an agent behaves the 
 | 2026-12-20 | `ds:measure` found the OTP spilling into the margin, invisible to static checks | LAY-07 extended to margin spill; `data-ds-bleed` opt-out documented | `layout.md`, `measure.ts` | agent |
 | 2026-12-20 | `ds:measure` DS-level tap-target debt | ACT-09 "known DS debt" note; GAP-16 | `actions.md`, `INBOX.md` | agent |
 | 2026-12-20 | Checker missed JSX right after a `// …)` comment (suppression comments hid whole subtrees) | Parser fix + good/bad regression fixtures | `jsx.ts`, `evals/fixtures/*/comment-before-jsx.tsx` | agent |
+| 2026-12-20 | Measurer flagged Stepper's screen-reader-only label as truncated (FB-04) | Measurer skips visually-hidden elements; FB-04 retracted | `measure.ts`, `INBOX.md` | agent |
+| 2026-12-20 | Playground render of the starter app showed empty Stepper buttons | GAP-18 logged as a consumer release blocker; kit `stepperIcons` workaround | `INBOX.md`, `recipes/kit.tsx`, `templates/react-app` | agent |

@@ -35,7 +35,9 @@
     "test:quality": "node scripts/sync-quality-vendor.mjs --check && node --import tsx --test tests/quality.test.mts",
     "test:mcp": "node --import tsx --test tests/mcp.test.mts tests/react-previews.test.mts",
     "ds:measure": "tsx packages/quality/src/measure.ts",
-    "ds:learn": "tsx packages/quality/src/learn.ts"
+    "ds:learn": "tsx packages/quality/src/learn.ts",
+    "playground": "vite --config playground/vite.config.ts",
+    "build:playground": "vite build --config playground/vite.config.ts"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

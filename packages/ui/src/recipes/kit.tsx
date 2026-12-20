@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Icon } from "../Icon.js";
 
 /**
  * Recipe kit — the thin layout layer recipes compose DS components with.
@@ -265,3 +266,16 @@ export function Choice({ control, title, meta }: { control: ReactNode; title: Re
     </label>
   );
 }
+
+/**
+ * GAP-18: Stepper ships no default glyphs — ADD, −, + render empty unless every icon is passed, and
+ * the glyphs aren't in the package's inline icon set. Until the DS fixes it, compositions pass these.
+ * They load from /assets/dopamine (served by Storybook and the playground; a consuming app must host
+ * public/assets/dopamine or wait for the fix).
+ */
+export const stepperIcons = {
+  addIcon: <Icon className="ds-stepper__add-icon" src="/assets/dopamine/stepper-add.svg" />,
+  disabledAddIcon: <Icon className="ds-stepper__add-icon" src="/assets/dopamine/stepper-add-disabled.svg" />,
+  decrementIcon: <Icon className="ds-stepper__decrement-icon" src="/assets/dopamine/stepper-decrement.svg" />,
+  incrementIcon: <Icon className="ds-stepper__increment-icon" src="/assets/dopamine/stepper-increment.svg" />
+};

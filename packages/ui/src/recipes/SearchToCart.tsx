@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { SearchBar, SuggestionChip, Stepper, Snackbar, Tag, PageHeader, ActionBar, Button, SavingStrip, OrderStrip } from "../index.js";
-import { Phone, Stack, Row, Text, Hairline, ListRow, Skeleton, EmptyState, SnackbarSlot } from "./kit.js";
+import { Phone, Stack, Row, Text, Hairline, ListRow, Skeleton, EmptyState, SnackbarSlot, stepperIcons } from "./kit.js";
 
 /**
  * Recipe: Search → add to cart → view cart.
@@ -137,6 +137,7 @@ export function SearchToCart({ still = false, initialStep = "suggest" }: { initi
                 </Row>
               </Stack>
               <Stepper
+                {...stepperIcons /* GAP-18 */}
                 size="Medium"
                 type="Outline"
                 quantity={qty[r.id] ?? 0}

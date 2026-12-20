@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { review, RULES } from "../packages/quality/src/review.ts";
+import { review, RULES } from "../packages/quality/src/review.js";
 
 const ROOT = new URL("../", import.meta.url).pathname;
 const registry = JSON.parse(readFileSync(join(ROOT, "packages/content/generated/registry.json"), "utf8"));
@@ -49,7 +49,7 @@ test("recipes and patterns pass the gate (they are the reference — they must b
 });
 
 test("decision files parse: unique IDs, valid severity, every check exists", async () => {
-  const { parseDecisions } = await import("../packages/quality/src/decisions.ts");
+  const { parseDecisions } = await import("../packages/quality/src/decisions.js");
   const dir = join(ROOT, "guidelines/decisions");
   const all = readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "README.md").flatMap((f) => parseDecisions(f.replace(/\.md$/, ""), readFileSync(join(dir, f), "utf8")));
   assert.ok(all.length >= 70, `expected the full rulebook, got ${all.length}`);

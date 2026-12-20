@@ -13,8 +13,8 @@
 // It recommends; it never edits rules. Promotion is a human decision made through /ds-learn.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { parseDecisions, type Decision } from "./decisions.ts";
-import { RULES } from "./review.ts";
+import { parseDecisions, type Decision } from "./decisions.js";
+import { RULES } from "./review.js";
 
 const ROOT = process.cwd();
 const json = process.argv.includes("--json");
