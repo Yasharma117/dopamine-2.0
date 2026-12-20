@@ -43,7 +43,7 @@ export function LoginOtp({ still = false, initialStep = "phone" }: { initialStep
     return (
       <Phone
         label="Cart — logged in"
-        header={<PageHeader usage="Cart" locationName="Home" locationDetail="B-14, Saket, New Delhi" />}
+        header={<PageHeader usage="Cart" locationName="Home" locationDetail="Saket, New Delhi" />}
         footer={
           <ActionBar>
             <Button type="Fill" state="Primary" size="Large">Proceed to pay</Button>
@@ -133,7 +133,7 @@ export function LoginOtp({ still = false, initialStep = "phone" }: { initialStep
         <Stack gap={8}>
           {/* Re-mount per step: the OTP cells are uncontrolled (see GAP-02 in the recipe doc). */}
           {/* GAP-07: 6 cells × 44 + 5 × 16 gap = 344px > the 328px content box; the row takes 8px margins until the DS fixes it. */}
-          <div style={{ margin: "0 calc(-1 * var(--space-8))" }}>
+          <div data-ds-bleed="GAP-07: DS OTP is 344px wide" style={{ margin: "0 calc(-1 * var(--space-8))" }}>
             <InputField key={step} type="6 digit OTP" state={otpState} digits={digits} />
           </div>
           {otpState === "error" ? (

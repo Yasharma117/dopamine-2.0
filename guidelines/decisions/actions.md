@@ -126,7 +126,12 @@ its scroll (e.g. "Upload prescription" on the Pharmacy home). Never alongside a 
 `severity: error` · `check: layout/tap-target` · `reviewer: layout`
 
 **Rule.** Every interactive element has a hit area ≥ 44×44 CSS px, even when the visible glyph is
-smaller (chevrons, close icons). DS components already comply; hand-composed rows must too.
+smaller (chevrons, close icons). Hand-composed rows must comply. Measured with `npm run ds:measure`.
+
+**Known DS debt (GAP-16).** Not every DS control complies yet: `PageHeader` icon buttons are 40×40,
+small `SuggestionChip`s are 28px tall, the `Snackbar` close is 20×16. Compositions can't fix these
+from outside — they are tracked in `guidelines/feedback/INBOX.md`, and the measurer reports them once
+per run as "DS component" findings so they stay visible without drowning screen-level findings.
 
 ---
 

@@ -42,7 +42,7 @@ export function SearchToCart({ still = false, initialStep = "suggest" }: { initi
     return (
       <Phone
         label="Cart"
-        header={<PageHeader usage="Cart" locationName="Home" locationDetail="B-14, Saket, New Delhi" onBack={() => setStep("added")} />}
+        header={<PageHeader usage="Cart" locationName="Home" locationDetail="Saket, New Delhi" onBack={() => setStep("added")} />}
         footer={
           <ActionBar>
             <Button type="Fill" state="Primary" size="Large">Proceed to pay</Button>

@@ -79,7 +79,7 @@ export function SelectAddress({ initialStep = "cart" }: { initialStep?: AddressS
   return (
     <Phone
       label="Cart — select address"
-      header={<PageHeader usage="Cart" locationName={chosen ? "Home" : "Add address"} locationDetail={chosen ? "B-14, Saket, New Delhi" : "for delivery"} />}
+      header={<PageHeader usage="Cart" locationName={chosen ? "Home" : "Add address"} locationDetail={chosen ? "Saket, New Delhi" : "for delivery"} />}
       footer={
         <ActionBar>
           <Button type="Fill" state="Primary" size="Large" onClick={() => setStep(chosen ? "selected" : "sheet")}>

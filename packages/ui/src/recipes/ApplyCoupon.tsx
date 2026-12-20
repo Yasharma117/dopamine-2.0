@@ -49,7 +49,7 @@ export function ApplyCoupon({ initialStep = "cart" }: { initialStep?: CouponStep
     return (
       <Phone
         label="Cart"
-        header={<PageHeader usage="Cart" locationName="Home" locationDetail="B-14, Saket, New Delhi" />}
+        header={<PageHeader usage="Cart" locationName="Home" locationDetail="Saket, New Delhi" />}
         footer={
           <ActionBar>
             <Button type="Fill" state="Primary" size="Large">Proceed to pay</Button>

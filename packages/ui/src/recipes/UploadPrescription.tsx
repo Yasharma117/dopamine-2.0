@@ -61,7 +61,7 @@ export function UploadPrescription({ still = false, initialStep = "cart" }: { in
   return (
     <Phone
       label="Cart — prescription required"
-      header={<PageHeader usage="Cart" locationName="Home" locationDetail="B-14, Saket, New Delhi" />}
+      header={<PageHeader usage="Cart" locationName="Home" locationDetail="Saket, New Delhi" />}
       footer={
         <ActionBar>
           <Button type="Fill" state="Primary" size="Large" loading={step === "uploading"} onClick={() => setStep(ready ? "uploaded" : "sources")}>

@@ -12,6 +12,8 @@ import { Stack, Text, Row, ListRow, Hairline, SnackbarSlot } from "../recipes/ki
 function Mini({ children, overlay, footer, header }: { children?: ReactNode; overlay?: ReactNode; footer?: ReactNode; header?: ReactNode }) {
   return (
     <div
+      aria-label="Example screen"
+      role="group"
       style={{
         background: "var(--semantic-color-background-primary)",
         border: "1px solid var(--semantic-color-stroke-subtle)",
@@ -34,11 +36,13 @@ function Mini({ children, overlay, footer, header }: { children?: ReactNode; ove
 
 function Pair({ rule, title, doNote, dontNote, good, bad }: { rule: string; title: string; doNote: string; dontNote: string; good: ReactNode; bad: ReactNode }) {
   const col = (ok: boolean, note: string, node: ReactNode) => (
-    <Stack gap={8} style={{ width: 360 }}>
-      <Text variant="bodyStrong" tone={ok ? "success" : "error"}>{ok ? "✅ Do" : "❌ Don't"}</Text>
-      <Text variant="meta" tone="secondary">{note}</Text>
-      {node}
-    </Stack>
+    <div data-frame={`${rule} ${ok ? "Do" : "Don't"}`}>
+      <Stack gap={8} style={{ width: 360 }}>
+        <Text variant="bodyStrong" tone={ok ? "success" : "error"}>{ok ? "✅ Do" : "❌ Don't"}</Text>
+        <Text variant="meta" tone="secondary">{note}</Text>
+        {node}
+      </Stack>
+    </div>
   );
   return (
     <Stack gap={16}>
@@ -154,7 +158,7 @@ export const ErrorPlacement: Story = {
       good={
         <Mini header={<PageHeader usage="Dropdown" heading="Verify your number" subtitle="+91 98765 43210" />}>
           <Stack gap={8} inset top={24}>
-            <InputField type="6 digit OTP" state="error" digits={["4", "8", "2", "9", "1", "7"]} />
+            <div data-ds-bleed="GAP-07: DS OTP is 344px wide" style={{ margin: "0 calc(-1 * var(--space-8))" }}><InputField type="6 digit OTP" state="error" digits={["4", "8", "2", "9", "1", "7"]} /></div>
             <Text variant="meta" tone="error">That code didn't match. Check the SMS and try again.</Text>
           </Stack>
         </Mini>
@@ -164,7 +168,7 @@ export const ErrorPlacement: Story = {
           header={<PageHeader usage="Dropdown" heading="Verify your number" subtitle="+91 98765 43210" />}
           overlay={<SnackbarSlot bottom={16}><Snackbar type="Error" message="Invalid OTP!" /></SnackbarSlot>}
         >
-          <Stack gap={8} inset top={24}><InputField type="6 digit OTP" digits={["4", "8", "2", "9", "1", "7"]} /></Stack>
+          <Stack gap={8} inset top={24}><div data-ds-bleed="GAP-07: DS OTP is 344px wide" style={{ margin: "0 calc(-1 * var(--space-8))" }}><InputField type="6 digit OTP" digits={["4", "8", "2", "9", "1", "7"]} /></div></Stack>
         </Mini>
       }
     />

@@ -76,6 +76,15 @@ scrolls away.
 
 **Rule.** At a 360px viewport nothing scrolls horizontally except intentional carousels. Long
 names truncate with an ellipsis or wrap to two lines — they never push the layout wider.
+Content inside the 16px margins must also stay inside them: a row that is wider than its container
+and runs into the page margin fails even when nothing scrolls.
+
+**Measured.** `npm run ds:measure` reports both clipping and margin spill. A deliberate, documented
+bleed (e.g. the 344px DS OTP inside a 328px content box, GAP-07) opts out with
+`data-ds-bleed="<reason>"` on the wrapper. An undocumented bleed is a finding.
+
+❌ `<Stack inset><InputField type="6 digit OTP" … /></Stack>`: 16px into the right margin.
+✅ The DS fixes the OTP width; until then, wrap it with `data-ds-bleed` and an 8px negative margin on each side.
 
 ---
 
