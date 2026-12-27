@@ -19,7 +19,7 @@ import { execSync } from "node:child_process";
 import { loadProfile, findRoot, type Profile } from "../config.js";
 import { review, formatReports, rulesFor, type Report } from "../engine/review.js";
 import { checkProfile, registry, tokenNames, inScope, walk, extractRegistry, decisions, recipes, componentNames, inbox, read } from "../project.js";
-import { sync, buildPlugin, VERSION, PKG, PRESETS, vars, renderTemplateFile } from "../generate.js";
+import { sync, buildPlugin, VERSION, PKG, PRESETS, vars, renderTemplateFile, CREDIT } from "../generate.js";
 import { doctor } from "./doctor.js";
 import { add } from "./add.js";
 import { init } from "./init.js";
@@ -125,6 +125,7 @@ function context(p: Profile, argv: string[]): number {
   const out = [
     `# ${p.name} — design-system context`,
     `Package \`${p.package}\` · product ${p.product ?? p.name} · ${p.platform} · target width ${p.render.widths.join("/")}px`,
+    `Set up with ${CREDIT}.`,
     "",
     "## Roles",
     ...Object.entries(data.roles).map(([k, x]) => `- ${k}: \`${x}\``),
@@ -266,12 +267,12 @@ export async function main(argv: string[]): Promise<number> {
     }
     case "version":
     case "--version":
-      console.log(VERSION);
+      console.log(`${VERSION} · ${CREDIT}`);
       return 0;
     case undefined:
     case "help":
     case "--help":
-      console.log(`ds-harness ${VERSION}\n\n${HELP}`);
+      console.log(`ds-harness ${VERSION} · created by ${CREDIT.replace(/^ds-harness by /, "")} · MIT\n\n${HELP}`);
       return 0;
   }
   const p = await loadProfile();
