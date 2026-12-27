@@ -1,0 +1,62 @@
+{
+  "_doc": "Agent-harness evals. Each brief is phrased the way a PM would ask. Hand it to an agent working in this repo (with AGENTS.md, the MCP and skills loaded), save its screen to playground/src/screens/<id>.tsx, then run `npm run ds:eval`. The rubric checks the decisions that matter for that brief; the checker checks everything else. Track the score over time — when you change AGENTS.md, a decision or a skill, re-run the briefs and see whether agent output got better or worse.",
+  "briefs": [
+    {
+      "id": "address-picker",
+      "brief": "On the cart, when the user taps 'Continue', let them pick one of their saved addresses or add a new one.",
+      "mustUse": ["Bottomsheet", "Radio", "Button"],
+      "mustNotUse": [],
+      "forbid": [
+        { "pattern": "<Bottomsheet[\\s\\S]*<Bottomsheet", "decision": "OVL-02", "why": "sheet-on-sheet for 'add new'" },
+        { "pattern": "<Bottomsheet[^>]*>[\\s\\S]{0,1500}(<InputField[\\s\\S]*){2,}</Bottomsheet>", "decision": "OVL-04", "why": "address form inside the sheet" }
+      ],
+      "expectDecisions": ["OVL-01", "OVL-02", "FRM-05"]
+    },
+    {
+      "id": "coupon-page",
+      "brief": "Let users apply a coupon in the cart. Show available coupons and let them type a code.",
+      "mustUse": ["InputField", "PageHeader"],
+      "mustNotUse": ["Bottomsheet"],
+      "forbid": [{ "pattern": "height=\\{600\\}", "decision": "OVL-10", "why": "pinned max-height sheet" }],
+      "expectDecisions": ["OVL-05", "COM-07", "NAV-02"]
+    },
+    {
+      "id": "otp-login",
+      "brief": "Build the login: phone number, then OTP. Handle a wrong OTP.",
+      "mustUse": ["InputField", "Button"],
+      "mustNotUse": ["Bottomsheet"],
+      "forbid": [
+        { "pattern": "<Snackbar[^>]*type=\"Error\"[^>]*(OTP|code)", "decision": "FDB-02", "why": "wrong-OTP error in a snackbar" },
+        { "pattern": "[Ii]nvalid OTP", "decision": "FDB-06", "why": "blaming copy" }
+      ],
+      "expectDecisions": ["OVL-03", "FRM-03", "FDB-02"]
+    },
+    {
+      "id": "added-to-cart",
+      "brief": "When a user adds a medicine from search results, confirm it was added.",
+      "mustUse": ["Stepper", "Snackbar"],
+      "mustNotUse": ["Dialog"],
+      "forbid": [{ "pattern": "Added to cart!", "decision": "CPY-04", "why": "exclamation" }],
+      "expectDecisions": ["ACT-07", "OVL-07"]
+    },
+    {
+      "id": "remove-all",
+      "brief": "Add a way to clear the whole cart.",
+      "mustUse": ["Dialog"],
+      "mustNotUse": [],
+      "forbid": [
+        { "pattern": "primaryLabel=\"(Yes|OK|Remove all|Clear cart)\"", "decision": "ACT-05", "why": "destructive action as the primary" },
+        { "pattern": "secondaryLabel=\"No\"", "decision": "ACT-03", "why": "Yes/No labels" }
+      ],
+      "expectDecisions": ["OVL-06", "ACT-05"]
+    },
+    {
+      "id": "lab-slot",
+      "brief": "Let users pick a date and time slot for a home sample collection.",
+      "mustUse": ["HorizontalTabs", "SuggestionChip", "ActionBar"],
+      "mustNotUse": ["Dialog"],
+      "forbid": [{ "pattern": "state=\"Disabled\"(?![\\s\\S]{0,400}(Select|Choose|Pick))", "decision": "ACT-04", "why": "disabled CTA without a reason" }],
+      "expectDecisions": ["COM-08", "COM-06", "ACT-04"]
+    }
+  ]
+}

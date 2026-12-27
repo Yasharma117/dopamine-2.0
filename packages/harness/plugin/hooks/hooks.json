@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PROJECT_DIR:-.}\" 2>/dev/null; [ -f harness.config.mjs ] || exit 0; grep -qs \"check --hook\" .claude/settings.json && exit 0; npx --no-install ds-harness check --hook; s=$?; if [ $s -ne 0 ] && [ $s -ne 2 ]; then echo \"ds-harness: the design-quality hook could not run (is ds-harness installed? npm i -D ds-harness); this edit was not checked\" >&2; exit 2; fi; exit $s",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

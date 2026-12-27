@@ -15,4 +15,10 @@ console.log("\n— get_component_docs Snackbar (head) —\n" + first(await clien
 console.log("\n— get_general_docs install (head) —\n" + first(await client.callTool({ name: "get_general_docs", arguments: { topic: "install" } })));
 console.log("\n— get_tokens radius (head) —\n" + first(await client.callTool({ name: "get_tokens", arguments: { category: "radius" } })));
 
+console.log("\n— get_decisions 'sheet or page' (head) —\n" + first(await client.callTool({ name: "get_decisions", arguments: { query: "bottom sheet or full page for a long form" } })));
+console.log("\n— get_recipe coupon (head) —\n" + first(await client.callTool({ name: "get_recipe", arguments: { name: "coupon" } })));
+const react = (await client.callTool({ name: "preview_recipe", arguments: { name: "login-otp", format: "react" } })) as any;
+console.log("\n— preview_recipe login-otp react —\n" + `${(react.content[0].text.length / 1024).toFixed(0)}KB module, imports: ${[...new Set(react.content[0].text.match(/from\s*"[^"]+"/g))].join(", ")}`);
+console.log("\n— review_code (nested sheet) —\n" + first(await client.callTool({ name: "review_code", arguments: { code: 'import { Bottomsheet } from "@dopamine2.0/ui";\nexport const S = () => <Bottomsheet title="A"><Bottomsheet title="B" /></Bottomsheet>;' } })));
+
 await client.close();

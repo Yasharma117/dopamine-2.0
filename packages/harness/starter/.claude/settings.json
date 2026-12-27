@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx --no-install ds-harness check --hook; s=$?; if [ $s -ne 0 ] && [ $s -ne 2 ]; then echo \"ds-harness: the design-quality hook could not run (is ds-harness installed?); this edit was not checked\" >&2; exit 2; fi; exit $s",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ds-harness",
+  "version": "0.1.0",
+  "description": "Design-system harness: design like the team's designer, gate quality with independent reviewers, and grow the system through governed doors.",
+  "author": {
+    "name": "ds-harness"
+  },
+  "keywords": [
+    "design-system",
+    "ui",
+    "quality"
+  ]
+}

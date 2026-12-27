@@ -1,0 +1,626 @@
+[
+  {
+    "id": "A11Y-01",
+    "area": "accessibility",
+    "title": "Use DS controls instead of clickable divs",
+    "severity": "error",
+    "check": "a11y/clickable-div",
+    "reviewer": "a11y",
+    "body": "**Rule.** Anything clickable is a `Button`, a DS control, or a native `<button>`/`<a>`. A `<div\nonClick>` has no role, no keyboard activation and no focus."
+  },
+  {
+    "id": "A11Y-02",
+    "area": "accessibility",
+    "title": "Every image has alt text; decorative ones have `alt=\"\"`",
+    "severity": "error",
+    "check": "a11y/img-alt",
+    "reviewer": "a11y",
+    "body": "**Rule.** Every `<img>` has `alt`. Informative images say what they show in the context of the\nscreen (\"Dolo 650 strip of 15 tablets\"); decorative images (illustrations next to a text heading,\nbackground art) get `alt=\"\"` so screen readers skip them.\n\n**Fails when** the alt repeats the adjacent text (\"Image of Dolo 650\" next to the title \"Dolo 650\"),\nsays \"image\"/\"photo\", or is a filename.\n\n**✅ Do**\n```tsx\n<img src={pack} alt=\"Strip of 15 tablets\" />\n<img src={illustration} alt=\"\" />  {/* the heading next to it says it all */}\n```\n**❌ Don't**\n```tsx\n<img src={pack} />\n<img src={pack} alt=\"product-image-1.png\" />\n```\n**Why.** Product and prescription images carry dosage and pack information; without alt that\ninformation is invisible to screen-reader users, and an unlabelled image is read out as its URL."
+  },
+  {
+    "id": "A11Y-03",
+    "area": "accessibility",
+    "title": "Icon-only actions have an accessible name",
+    "severity": "error",
+    "check": "a11y/icon-button-name",
+    "reviewer": "a11y",
+    "body": "**Rule.** A button with only an icon needs `aria-label` (\"Remove Dolo 650 from cart\"), naming the\nobject, not the icon (\"Delete icon\")."
+  },
+  {
+    "id": "A11Y-04",
+    "area": "accessibility",
+    "title": "State changes are announced",
+    "severity": "warn",
+    "reviewer": "a11y",
+    "body": "**Rule.** Cart count, applied coupon, and form errors must be perceivable without sight:\n`Snackbar` and `Stepper` already use live regions; hand-composed status text needs\n`role=\"status\"` or `aria-live=\"polite\"`."
+  },
+  {
+    "id": "A11Y-05",
+    "area": "accessibility",
+    "title": "Colour is never the only signal",
+    "severity": "error",
+    "reviewer": "a11y",
+    "body": "**Rule.** Errors have text, selected chips have a check or weight change, savings have a label.\nGreen-vs-red alone fails ~8% of men."
+  },
+  {
+    "id": "A11Y-06",
+    "area": "accessibility",
+    "title": "Overlays manage focus",
+    "severity": "warn",
+    "reviewer": "a11y",
+    "body": "**Rule.** Opening a sheet/dialog moves focus into it; closing returns focus to the trigger. Only the\ntop overlay is reachable (another reason for OVL-02)."
+  },
+  {
+    "id": "ACT-01",
+    "area": "actions",
+    "title": "One primary action per decision area",
+    "severity": "warn",
+    "check": "ux/multiple-primary",
+    "reviewer": "ux",
+    "body": "**Rule.** A view (or a sheet, or a dialog) has exactly **one** `Button type=\"Fill\" state=\"Primary\"`.\nSecondary actions use `Outline`, tertiary use `Ghost` or `style=\"Underline\"`.\n\n**✅ Do**\n```tsx\n<ActionBar>\n  <Button type=\"Outline\" state=\"Primary\">Save for later</Button>\n  <Button type=\"Fill\" state=\"Primary\">Proceed to pay</Button>\n</ActionBar>\n```\n\n**❌ Don't**\n```tsx\n<ActionBar>\n  <Button>Save for later</Button>   {/* default = Fill/Primary */}\n  <Button>Proceed to pay</Button>   {/* two equal-weight coral buttons */}\n</ActionBar>\n```\n\n**Why.** Two primaries split attention 50/50. In a checkout that is a measurable conversion loss."
+  },
+  {
+    "id": "ACT-02",
+    "area": "actions",
+    "title": "The primary action of a scrolling page is pinned",
+    "severity": "warn",
+    "reviewer": "layout",
+    "body": "**Rule.** On a page whose body scrolls, the primary CTA lives in a sticky `ActionBar` at the\nbottom. It is never placed at the end of the scroll where the user has to discover it.\n\n**Fails when** — the page is short and has no scroll: a pinned bar then floats awkwardly far from\nthe content. Place the button inline under the last field instead.\n\n**✅ Do** — Cart: scrolling stack + `ActionBar` with `billing` summary and \"Proceed to pay\".\n**❌ Don't** — Cart: \"Proceed to pay\" after the bill details, 1,400px below the fold."
+  },
+  {
+    "id": "ACT-03",
+    "area": "actions",
+    "title": "Labels say the outcome, not the mechanism",
+    "severity": "warn",
+    "check": "copy/vague-cta",
+    "reviewer": "copy",
+    "body": "**Rule.** Start with a verb that names what happens next. 1–4 words, ≤ 32 characters.\n\n| ✅ Do | ❌ Don't |\n|---|---|\n| Proceed to pay | Submit |\n| Verify and continue | OK |\n| Upload prescription | Click here |\n| Add to cart | Yes |\n| Book slot for 9 AM | Next |\n| Apply coupon | Go |\n\n**Fails when** — the label must change with state and you keep it static (\"Add to cart\" on an item\nalready in the cart → use `Stepper` which shows the quantity)."
+  },
+  {
+    "id": "ACT-04",
+    "area": "actions",
+    "title": "Never disable the primary CTA without saying why",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** A `state=\"Disabled\"` primary button must be accompanied by visible text explaining what\nis missing (\"Select a time slot to continue\"). Prefer keeping the CTA enabled and validating on tap,\nmoving focus to the first problem.\n\n**✅ Do**\n```tsx\n<ActionBar billing={<span>Select a time slot to continue</span>}>\n  <Button state=\"Disabled\">Book test</Button>\n</ActionBar>\n```\n\n**❌ Don't** — a grey \"Continue\" with no hint; users tap it repeatedly and assume the app is broken."
+  },
+  {
+    "id": "ACT-05",
+    "area": "actions",
+    "title": "Destructive actions are never the visually primary path",
+    "severity": "error",
+    "reviewer": "ux",
+    "body": "**Rule.** In a destructive confirmation, the **safe** action gets `Fill`; the destructive one gets\n`Outline` and a specific label (\"Remove all\", \"Cancel order\"). Never \"Yes\" / \"No\".\n\n**✅ Do** `primaryLabel=\"Keep items\" secondaryLabel=\"Remove all\"`\n**❌ Don't** `primaryLabel=\"Yes\" secondaryLabel=\"No\"` on \"Are you sure?\""
+  },
+  {
+    "id": "ACT-06",
+    "area": "actions",
+    "title": "Show progress on the control that started it",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** When an action takes > 300ms, set `loading` on the **same** `Button`. Don't swap the\nwhole page for a spinner, don't block the screen with a dialog.\n\n**✅ Do** `<Button loading={verifying}>Verify and continue</Button>`\n**❌ Don't** — full-screen spinner overlay for a 600ms OTP verification."
+  },
+  {
+    "id": "ACT-07",
+    "area": "actions",
+    "title": "Use Stepper, not a button, once an item is in the cart",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** \"Add\" becomes a quantity control immediately after the first tap (`Stepper` with\n`quantity ≥ 1`). The user should be able to undo the add from the same spot.\n\n**❌ Don't** — \"Add to cart\" button that keeps saying \"Add to cart\" and opens a toast each tap."
+  },
+  {
+    "id": "ACT-08",
+    "area": "actions",
+    "title": "Floating action buttons are for a single, persistent, screen-wide action",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** `FloatingActionButton` only when the screen's dominant action is the same everywhere in\nits scroll (e.g. \"Upload prescription\" on the Pharmacy home). Never alongside a sticky `ActionBar`\n— the two compete for the thumb zone."
+  },
+  {
+    "id": "ACT-09",
+    "area": "actions",
+    "title": "Tap targets are at least 44×44",
+    "severity": "error",
+    "check": "layout/tap-target",
+    "reviewer": "layout",
+    "body": "**Rule.** Every interactive element has a hit area ≥ 44×44 CSS px, even when the visible glyph is\nsmaller (chevrons, close icons). Hand-composed rows must comply. Measured with `npm run ds:measure`.\n\n**Known DS debt (GAP-16).** Not every DS control complies yet: `PageHeader` icon buttons are 40×40,\nsmall `SuggestionChip`s are 28px tall, the `Snackbar` close is 20×16. Compositions can't fix these\nfrom outside — they are tracked in `guidelines/feedback/INBOX.md`, and the measurer reports them once\nper run as \"DS component\" findings so they stay visible without drowning screen-level findings."
+  },
+  {
+    "id": "ACT-10",
+    "area": "actions",
+    "title": "Use the DS control; a hand-rolled control needs a written reason",
+    "severity": "warn",
+    "check": "ux/raw-control",
+    "reviewer": "code",
+    "body": "**Rule.** Buttons, inputs, checkboxes, radios and toggles come from `@dopamine2.0/ui`. A raw\n`<button>`/`<input>` is allowed only for a composition primitive the DS doesn't cover (a tappable\nlist row, a reset wrapper that makes a non-interactive DS block tappable) and must say so inline:\n`// ds-quality-ignore-next-line ux/raw-control: <reason>`. The reason becomes a component request\nin the feedback inbox.\n\n**❌ Don't** `<button className=\"my-cta\" style={{ background: \"#ff5443\" }}>Pay</button>`"
+  },
+  {
+    "id": "COM-01",
+    "area": "commerce-health",
+    "title": "Price block: selling price first, MRP struck, discount as a percentage",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Show `₹price` (bold) · `~~MRP ₹x~~` · `y% off` in that order, using `AddToCartPill`'s\n`price` / `mrp` / `discount` props. Never show a discount without the MRP it's computed from."
+  },
+  {
+    "id": "COM-02",
+    "area": "commerce-health",
+    "title": "Prescription requirement is announced before checkout, not at payment",
+    "severity": "error",
+    "reviewer": "ux",
+    "body": "**Rule.** An Rx item shows \"Prescription required\" on the product, in the cart row\n(`OrderStrip type=\"Pharma Rx\"`), and the cart prompts for upload **before** the address/pay step.\nDiscovering it at payment is the #1 source of abandoned Rx orders."
+  },
+  {
+    "id": "COM-03",
+    "area": "commerce-health",
+    "title": "One upsell per screen, never in the way of the primary task",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** A screen may carry one promotional unit (`CarePlanCard`, `EventBanner`, `Offer` banner).\nIt sits *after* the user's core content (the order), never between the user and their CTA, and is\nnever pre-selected (FRM-05).\n\n**❌ Don't** — Care Plan card + payday banner + coupon nudge stacked above the cart items."
+  },
+  {
+    "id": "COM-04",
+    "area": "commerce-health",
+    "title": "Savings are shown once, as a total, near the decision",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Show `SavingStrip` at the top of the cart and the breakdown in `AmountWidget`. Don't\nrepeat \"You save ₹x\" on every row and in a toast and in the action bar."
+  },
+  {
+    "id": "COM-05",
+    "area": "commerce-health",
+    "title": "Out-of-stock is a state, not a removal",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Keep unavailable items visible with `Stepper outOfStock` and offer the alternative\n(`Product alternative`). Silently dropping them from a list breaks reorder trust."
+  },
+  {
+    "id": "COM-06",
+    "area": "commerce-health",
+    "title": "Lab tests state preparation and report time up front",
+    "severity": "warn",
+    "reviewer": "copy",
+    "body": "**Rule.** Every lab test card shows sample type, preparation (fasting), and report turnaround before\nbooking (`OrderStrip type=\"Labs Rapid Report\"` for < 12h). These are health-critical (FDB-08)."
+  },
+  {
+    "id": "COM-07",
+    "area": "commerce-health",
+    "title": "Coupons: show why one doesn't apply, and how to make it apply",
+    "severity": "warn",
+    "reviewer": "copy",
+    "body": "**Rule.** Inapplicable coupons stay in the list, greyed, with the exact gap: \"Add ₹120 more to use\nthis\". Use `CouponWidget state=\"Not Applicable\"` in the cart. Hiding them makes users think the\ncoupon is broken."
+  },
+  {
+    "id": "COM-08",
+    "area": "commerce-health",
+    "title": "Patient identity is explicit for anything medical",
+    "severity": "error",
+    "reviewer": "ux",
+    "body": "**Rule.** Lab bookings, consultations and prescriptions show **who** they're for (\"For: Riya, 34F\")\nwith a way to change it, before the user commits. Family accounts make the wrong-patient error easy."
+  },
+  {
+    "id": "CPY-01",
+    "area": "copy",
+    "title": "Sentence case everywhere",
+    "severity": "warn",
+    "check": "copy/title-case",
+    "reviewer": "copy",
+    "body": "**Rule.** Headings, buttons, labels and tabs use sentence case (\"Apply coupon\", not \"Apply Coupon\").\nProper nouns keep capitals (Care Plan, Tata 1mg). ALL CAPS only where the component defines it\n(the InputField text CTA, e.g. `ctaLabel=\"APPLY\"`, and the `Tag` \"NEW\" badge)."
+  },
+  {
+    "id": "CPY-02",
+    "area": "copy",
+    "title": "Rupees: ₹, no space, Indian grouping",
+    "severity": "error",
+    "check": "copy/currency",
+    "reviewer": "copy",
+    "body": "**Rule.** `₹1,299` · `₹12,49,000` · `₹49.50` (paise only when non-zero). Never `Rs.`, `Rs`, `INR`,\n`₹ 1299`, or `1299/-`."
+  },
+  {
+    "id": "CPY-03",
+    "area": "copy",
+    "title": "Numbers beat adjectives",
+    "severity": "warn",
+    "reviewer": "copy",
+    "body": "**Rule.** Replace adjectives with the number they stand for: time, amount, count or percentage.\n\n| ✅ Do | ❌ Don't |\n|---|---|\n| \"Arrives by 9 PM today\" | \"Super-fast delivery\" |\n| \"Save ₹292 on this order\" | \"Huge savings!\" |\n| \"Reports in 6 hours\" | \"Rapid reports\" |"
+  },
+  {
+    "id": "CPY-04",
+    "area": "copy",
+    "title": "No filler, no exclamation marks, no \"Oops\"",
+    "severity": "warn",
+    "check": "copy/tone",
+    "reviewer": "copy",
+    "body": "**Rule.** Drop \"Please\", \"Kindly\", \"Successfully\", \"Oops\", \"Uh-oh\", and exclamation marks in system\nmessages. \"Address saved\" beats \"Your address has been saved successfully!\""
+  },
+  {
+    "id": "CPY-05",
+    "area": "copy",
+    "title": "No placeholder copy ships",
+    "severity": "error",
+    "check": "copy/placeholder",
+    "reviewer": "copy",
+    "body": "**Rule.** \"Lorem ipsum\", \"Heading\", \"Button\", \"Label\", \"Option\", \"subtitle\", \"Title\" are DS defaults\nfor the gallery. A screen that renders them is unfinished. Every component that defaults its copy\nmust receive real copy in a composition."
+  },
+  {
+    "id": "CPY-06",
+    "area": "copy",
+    "title": "Medical terms: precise, then plain",
+    "severity": "warn",
+    "reviewer": "copy",
+    "body": "**Rule.** Use the exact term once, with a plain-language gloss where users need it:\n\"Prescription (Rx) required\", \"Fasting required: 10–12 hours before the test\". Never soften\nsafety information (\"might be needed\")."
+  },
+  {
+    "id": "CPY-07",
+    "area": "copy",
+    "title": "Time and dates are explicit",
+    "severity": "warn",
+    "reviewer": "copy",
+    "body": "**Rule.** \"Today, 9–11 AM\", \"Tue, 17 Dec\". Use 12-hour time with AM/PM. Avoid relative phrases\nthat age badly in screenshots (\"in a while\", \"soon\")."
+  },
+  {
+    "id": "CPY-08",
+    "area": "copy",
+    "title": "Buttons and titles are short; truncation is a bug, not a style",
+    "severity": "warn",
+    "check": "copy/cta-length",
+    "reviewer": "copy",
+    "body": "**Rule.** Button labels ≤ 32 characters, sheet titles ≤ 28, `Snackbar` message ≤ 60. If it truncates\nat 360px, rewrite it."
+  },
+  {
+    "id": "CPY-09",
+    "area": "copy",
+    "title": "Address people as \"you\", the product as nothing",
+    "severity": "info",
+    "reviewer": "copy",
+    "body": "**Rule.** \"Your order\", not \"My order\" (except in the profile menu where the user owns the label).\nAvoid \"we\" in system messages unless it signals responsibility (\"We couldn't reach the server\")."
+  },
+  {
+    "id": "FDB-01",
+    "area": "feedback",
+    "title": "Design the five states for every data-driven view",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** For every view that loads data, specify: loading (skeleton or in-place progress), empty\n(why + next action), partial (some data failed), error (what happened + recovery), ideal.\n\n**✅ Do** — Search results: loading skeleton rows → \"No results for 'dolo 6500'. Did you mean\nDolo 650?\" with a suggestion chip → results.\n**❌ Don't** — a blank white list while fetching, and the same blank list when nothing matched."
+  },
+  {
+    "id": "FDB-02",
+    "area": "feedback",
+    "title": "Errors live next to their cause",
+    "severity": "warn",
+    "check": "ux/snackbar-error-no-action",
+    "reviewer": "ux",
+    "body": "**Rule.** Pick the error surface by **where the fix is**:\n\n| Cause | Surface |\n|---|---|\n| A field's value | that field's `helperText` + `state=\"error\"` |\n| A section's data failed | inline card in that section with \"Retry\" |\n| The whole page failed | page-level empty state with \"Retry\" |\n| A background action failed | `Snackbar type=\"Error\"` with `action=\"Retry\"` |\n| A blocking condition (session expired) | `Dialog` |\n\n**❌ Don't** — wrong OTP shown as a red snackbar at the bottom while the OTP cells look fine."
+  },
+  {
+    "id": "FDB-03",
+    "area": "feedback",
+    "title": "Success should be quiet",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Confirm success with the lightest touch that is still noticed: state change in place\n(Stepper shows 1, CouponWidget shows \"Applied\"), optionally a `Snackbar type=\"Success\"`. No dialogs,\nno confetti for routine actions. Reserve celebration for genuinely rare milestones (first order)."
+  },
+  {
+    "id": "FDB-04",
+    "area": "feedback",
+    "title": "Loading keeps the layout still",
+    "severity": "warn",
+    "reviewer": "layout",
+    "body": "**Rule.** Loading placeholders occupy the same box as the content they replace, so nothing jumps\nwhen data arrives. Use in-place `Button loading` for actions (ACT-06).\n\n**❌ Don't** — a centered spinner that is replaced by a 900px list, shoving the CTA down."
+  },
+  {
+    "id": "FDB-05",
+    "area": "feedback",
+    "title": "Empty states explain and offer one next step",
+    "severity": "warn",
+    "reviewer": "copy",
+    "body": "**Rule.** An empty state has: what's empty (plain words), why (if known), and **one** action.\n\n| ✅ Do | ❌ Don't |\n|---|---|\n| \"Your cart is empty. Medicines you add will appear here.\" + \"Browse medicines\" | \"No data\" |\n| \"No lab reports yet. Book a test to see results here.\" + \"Book a test\" | \"Oops! Nothing here!\" |"
+  },
+  {
+    "id": "FDB-06",
+    "area": "feedback",
+    "title": "Never blame the user; tell them how to fix it",
+    "severity": "warn",
+    "check": "copy/blame",
+    "reviewer": "copy",
+    "body": "**Rule.** Error copy states what happened and the fix. No \"invalid\", no \"wrong\", no \"Oops\".\n\n| ✅ Do | ❌ Don't |\n|---|---|\n| \"That code didn't match. Check the SMS and try again.\" | \"Invalid OTP\" |\n| \"Enter a 6-digit pincode\" | \"Wrong pincode!\" |\n| \"This coupon needs a minimum order of ₹499. Add ₹120 more.\" | \"Coupon not applicable\" |"
+  },
+  {
+    "id": "FDB-07",
+    "area": "feedback",
+    "title": "Offline and timeout are first-class states",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Each recipe step defines what happens with no network: keep entered data, show a\n`Snackbar type=\"Error\" message=\"You're offline\" action=\"Retry\"`, and never clear the form."
+  },
+  {
+    "id": "FDB-08",
+    "area": "feedback",
+    "title": "Health-critical information is never transient",
+    "severity": "error",
+    "reviewer": "ux",
+    "body": "**Rule.** Anything about medicine safety, prescription status, dosage, or test preparation\n(\"Fast for 10 hours\") is shown inline and persistently — never only in a snackbar or tooltip that\ndisappears."
+  },
+  {
+    "id": "FRM-01",
+    "area": "forms",
+    "title": "Ask for the minimum, in the order people think",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Every field must justify itself. Address: pincode first (it auto-fills city/state and\ntells us serviceability), then house/flat, then street/area, then landmark (optional).\n\n**❌ Don't** — ask for city and state when the pincode already determines them."
+  },
+  {
+    "id": "FRM-02",
+    "area": "forms",
+    "title": "Validate on blur or submit, show errors on the field",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Use `InputField state=\"error\"` + a specific `helperText` on the offending field. Don't\nvalidate on every keystroke (it shouts at people mid-typing), don't collect errors in a banner.\n\n**✅ Do**\n```tsx\n<InputField label=\"Pincode\" state=\"error\" helperText=\"Enter a 6-digit pincode\" value=\"1100\" />\n```\n\n**❌ Don't**\n```tsx\n<Snackbar type=\"Error\" message=\"Please fill all fields correctly\" />\n```"
+  },
+  {
+    "id": "FRM-03",
+    "area": "forms",
+    "title": "OTP: one field, auto-submit, visible resend timer",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Use `InputField type=\"6 digit OTP\"` (or 4). Submit automatically once all cells are filled.\nShow the number the code was sent to with an \"Edit\" affordance, and a resend countdown\n(\"Resend in 0:24\") that becomes an action when it expires.\n\n**Fails when** — the user can't see where the code went, or resend is available instantly (users\nspam it and receive three codes, then enter the wrong one)."
+  },
+  {
+    "id": "FRM-04",
+    "area": "forms",
+    "title": "Radio for one-of-few, Checkbox for any-of, Toggle for instant settings",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Choose the control by the shape of the choice, not by how it looks.\n\n| Need | Use | Not |\n|---|---|---|\n| Exactly one of 2–6 visible options | `Radio` | dropdown, chips |\n| Any number of independent options | `Checkbox` | Toggle |\n| A setting that takes effect immediately | `Toggle` | Checkbox + Save |\n| Filtering a list, choices are short labels | `SuggestionChip` (`state=\"selected\"`) | Radio |\n| Switching between views of the same content | `HorizontalTabs` | chips |\n| One of many (> 6) or searchable | full page list with Radio | sheet with 20 radios |\n\n**❌ Don't** — a `Toggle` for \"Use Care Plan savings on this order\" that only applies after\ntapping \"Proceed\" (toggles imply instant effect); use a `Checkbox`."
+  },
+  {
+    "id": "FRM-05",
+    "area": "forms",
+    "title": "Pre-select the safe, most common option",
+    "severity": "info",
+    "reviewer": "ux",
+    "body": "**Rule.** If 80% of users choose the same option (default address, \"Self\" as patient), pre-select it.\nNever pre-select an option that costs money or opts the user into something (Care Plan, tips)."
+  },
+  {
+    "id": "FRM-06",
+    "area": "forms",
+    "title": "Labels stay visible; placeholders are examples, not labels",
+    "severity": "warn",
+    "reviewer": "copy",
+    "body": "**Rule.** Every `InputField` has a `label`. `placeholder` shows an example (\"e.g. 110016\"), never\nthe instruction. Placeholders disappear when typing and fail low-vision users."
+  },
+  {
+    "id": "FRM-07",
+    "area": "forms",
+    "title": "Use the right keyboard",
+    "severity": "warn",
+    "reviewer": "a11y",
+    "body": "**Rule.** Phone, pincode and OTP fields use `inputMode=\"numeric\"`; email uses `type=\"email\"`.\nDS OTP cells already do this; hand-composed inputs must too."
+  },
+  {
+    "id": "FRM-08",
+    "area": "forms",
+    "title": "Don't make people re-enter what we know",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Pre-fill name/phone from the account, the pincode from the selected location, and the\npatient from the last booking. Let them edit; don't make them type."
+  },
+  {
+    "id": "LAY-01",
+    "area": "layout",
+    "title": "Spacing comes from tokens on a 4px rhythm",
+    "severity": "error",
+    "check": "tokens/off-grid-spacing",
+    "reviewer": "layout",
+    "body": "**Rule.** Padding, margin and gap use `var(--space-N)`. Raw numbers must be multiples of 4 and\nshould be tokens. `--space-2` and `--space-10` exist for optical fixes inside components only.\n\n**✅ Do** `gap: \"var(--space-16)\", padding: \"0 var(--layout-grid-margin)\"`\n**❌ Don't** `gap: 14, padding: \"0 15px\", marginTop: 7`"
+  },
+  {
+    "id": "LAY-02",
+    "area": "layout",
+    "title": "Page content aligns to the 16px margin",
+    "severity": "warn",
+    "check": "layout/edge-alignment",
+    "reviewer": "layout",
+    "body": "**Rule.** Text and cards start at x = 16 and end at x = 344. Full-bleed is allowed only for\nsection bands, carousels, images and DS components that are full-width by design (OrderStrip,\nAmountWidget, SavingStrip, ActionBar). Mixed left edges within one section (16, 20, 12) read as\nsloppy even when users can't say why.\n\n**❌ Don't** — a heading at x=16, the card below it at x=12, the button under that at x=20."
+  },
+  {
+    "id": "LAY-03",
+    "area": "layout",
+    "title": "Sections are separated by bands, items by hairlines",
+    "severity": "warn",
+    "reviewer": "layout",
+    "body": "**Rule.** Between **sections** (order, coupon, bill): an 8px band in\n`--semantic-color-background-subtle`. Between **items** in a list: a 1px\n`--semantic-color-divider-subtle` hairline, inset to the 16px margin. Never both at once, never\nborders around every card in a list.\n\n**❌ Don't** — a band between every cart item; a hairline between sections."
+  },
+  {
+    "id": "LAY-04",
+    "area": "layout",
+    "title": "Vertical rhythm: 16 between blocks, 8 within a block, 4 for text pairs",
+    "severity": "warn",
+    "reviewer": "layout",
+    "body": "**Rule.** Space encodes relationship: the closer two things are related, the less space between them.\n\n| Relationship | Space |\n|---|---|\n| Title ↔ its subtitle / meta | `--space-4` |\n| Elements inside a card or row | `--space-8` / `--space-12` |\n| Card ↔ card, block ↔ block | `--space-16` |\n| Section ↔ section | 8px band (LAY-03) or `--space-24` |"
+  },
+  {
+    "id": "LAY-05",
+    "area": "layout",
+    "title": "Prefer semantic tokens over base tokens in compositions",
+    "severity": "warn",
+    "check": "tokens/base-in-composition",
+    "reviewer": "code",
+    "body": "**Rule.** Screens and patterns reference **semantic** tokens (`--semantic-color-background-subtle`),\nnot base palette steps (`--base-color-cool-neutral-95`). Base tokens are for components and themes.\nThat's how a future dark theme or rebrand reaches compositions without edits."
+  },
+  {
+    "id": "LAY-06",
+    "area": "layout",
+    "title": "Sticky regions: header on top, action bar at the bottom, nothing else",
+    "severity": "warn",
+    "reviewer": "layout",
+    "body": "**Rule.** At most one sticky header and one sticky footer. Content in between scrolls. A second\nsticky strip (e.g. a pinned coupon reminder) steals ~10% of a 640px screen; make it inline.\nException: `AddToCartPill state=\"sticky\"` *replaces* the action bar on PDP once the inline pill\nscrolls away."
+  },
+  {
+    "id": "LAY-07",
+    "area": "layout",
+    "title": "No horizontal overflow at 360px",
+    "severity": "error",
+    "check": "layout/horizontal-overflow",
+    "reviewer": "layout",
+    "body": "**Rule.** At a 360px viewport nothing scrolls horizontally except intentional carousels. Long\nnames truncate with an ellipsis or wrap to two lines — they never push the layout wider.\nContent inside the 16px margins must also stay inside them: a row that is wider than its container\nand runs into the page margin fails even when nothing scrolls.\n\n**Measured.** `npm run ds:measure` reports both clipping and margin spill. A deliberate, documented\nbleed (e.g. the 344px DS OTP inside a 328px content box, GAP-07) opts out with\n`data-ds-bleed=\"<reason>\"` on the wrapper. An undocumented bleed is a finding.\n\n❌ `<Stack inset><InputField type=\"6 digit OTP\" … /></Stack>`: 16px into the right margin.\n✅ The DS fixes the OTP width; until then, wrap it with `data-ds-bleed` and an 8px negative margin on each side."
+  },
+  {
+    "id": "LAY-08",
+    "area": "layout",
+    "title": "Design for 360×640 first",
+    "severity": "warn",
+    "reviewer": "layout",
+    "body": "**Rule.** Check every screen at 360×640 (small phone). The primary CTA and the key fact (price,\nslot, address) must be visible without scrolling on that size."
+  },
+  {
+    "id": "LAY-09",
+    "area": "layout",
+    "title": "Never restyle DS components from outside",
+    "severity": "error",
+    "check": "ux/restyled-component",
+    "reviewer": "code",
+    "body": "**Rule.** Don't pass `style={{…}}` to change a DS component's colour, radius, font or padding, and\ndon't target `.ds-*` classes from app CSS. Wrap it in a layout element for positioning instead.\n(Note: `Button`'s `style` prop is the DS *content construct* — `\"Text Only\"`, `\"Icon + Text\"` … —\nnot CSS.)\n\n**✅ Do** `<div style={{ padding: \"0 var(--space-16)\" }}><CarePlanCard type=\"Added\" /></div>`\n**❌ Don't** `<CarePlanCard style={{ borderRadius: 4, background: \"#fff7f0\" }} />`"
+  },
+  {
+    "id": "NAV-01",
+    "area": "navigation",
+    "title": "Pick the PageHeader by where the user is in the app",
+    "severity": "warn",
+    "check": "api/invalid-value",
+    "reviewer": "ux",
+    "body": "**Rule.** The header variant follows the screen's place in the app, so users always know where they are and what back does.\n\n| Screen | `PageHeader usage` |\n|---|---|\n| Homepage | `Floating` or `Location` (location is the context for everything below) |\n| Cart / PDP (has a cart affordance) | `Cart` |\n| Any pushed page (coupons, address form, OTP) | `Dropdown` with `heading` + `onBack` |\n| Health records hub | `HIH` |\n| Family switcher | `FamilyHub` |\n\n**❌ Don't** — use `Location` on a pushed form page; it implies the user can change delivery\nlocation from there."
+  },
+  {
+    "id": "NAV-02",
+    "area": "navigation",
+    "title": "Every pushed page has a back, and back is predictable",
+    "severity": "error",
+    "reviewer": "ux",
+    "body": "**Rule.** Back returns to exactly where the user came from, with scroll position and input intact.\nAfter a completed sub-task (coupon applied, address added), **return** to the origin — don't push a\nnew copy of it.\n\n**❌ Don't** — Cart → Coupons → apply → *navigate to a new Cart* → back goes to Coupons again."
+  },
+  {
+    "id": "NAV-03",
+    "area": "navigation",
+    "title": "Bottom navigation is for top-level destinations only",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** `Navigation` appears on top-level hubs (Home, Labs, Pharmacy, For you). Hide it on pushed\npages, checkout, and any task flow; a task flow should only have back and its primary action."
+  },
+  {
+    "id": "NAV-04",
+    "area": "navigation",
+    "title": "Horizontal tabs switch views of one thing; vertical tabs browse a category tree",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** `HorizontalTabs` for 2–5 peer views of the same content (Overview / Ingredients / Reviews;\ndates in a slot picker). `VerticalTabs` for a left rail of categories with a scrolling grid\n(Pharmacy categories).\n\n**Fails when** — more than 5 horizontal tabs with long labels → they scroll off and become\nundiscoverable; use `VerticalTabs` or chips."
+  },
+  {
+    "id": "NAV-05",
+    "area": "navigation",
+    "title": "Don't trap users in a flow",
+    "severity": "error",
+    "reviewer": "ux",
+    "body": "**Rule.** Every step of a flow offers a way out (back or close) that leaves no half-applied state\nbehind. Payment and OTP steps included."
+  },
+  {
+    "id": "NAV-06",
+    "area": "navigation",
+    "title": "Deep links land on a page that can stand alone",
+    "severity": "info",
+    "reviewer": "ux",
+    "body": "**Rule.** Any screen reachable from a notification or link must render without prior steps' state\n(fetch what it needs). This is another reason multi-step tasks belong on pages (OVL-03)."
+  },
+  {
+    "id": "OVL-01",
+    "area": "overlays",
+    "title": "A bottom sheet is for a short, contextual choice",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** Use `Bottomsheet` when the user picks from **≤ 6 options** or confirms **one** thing that\nbelongs to the page beneath (pick a saved address, choose a pack size, upload source).\nThe page underneath must stay meaningful — the user should be able to dismiss and carry on.\n\n**Use when**\n- The choice is reversible and scoped to the current screen.\n- All options fit without the sheet scrolling (content ≤ 600px, the sheet's cap).\n- There is at most one primary action inside.\n\n**Fails when** → use a full page instead\n- The list scrolls, needs search, or can grow unbounded (coupons, all addresses, all patients).\n- The task needs the keyboard for more than a single field (see OVL-04).\n- The task has more than one step (see OVL-03).\n- The user needs to compare against content on the page underneath.\n\n**✅ Do**\n```tsx\n<Bottomsheet title=\"Deliver to\" subtitle=\"Choose a saved address\" onClose={close}>\n  {addresses.slice(0, 4).map((a) => (\n    <Radio key={a.id} label={a.label} checked={a.id === selected} onClick={() => select(a.id)} />\n  ))}\n  <Button type=\"Ghost\" style=\"Icon + Text\">Add new address</Button>\n</Bottomsheet>\n```\n\n**❌ Don't**\n```tsx\n// 23 coupons, a search field and terms per row inside a sheet → scrolls, fights the keyboard\n<Bottomsheet title=\"Apply coupon\" height={600}>\n  <InputField label=\"Enter coupon code\" />\n  {allCoupons.map((c) => <CouponRow key={c.code} {...c} />)}\n</Bottomsheet>\n```\n\n**Why.** A sheet is a *glance* surface. Once it scrolls, the user loses the edges that tell them\nthey are still \"on\" the page beneath — it becomes a page with a broken back gesture."
+  },
+  {
+    "id": "OVL-02",
+    "area": "overlays",
+    "title": "Never stack a sheet on a sheet",
+    "severity": "error",
+    "check": "ux/nested-overlay",
+    "reviewer": "ux",
+    "body": "**Rule.** Only one `Bottomsheet` (or `Dialog`) may be open at a time. If a sheet action needs more\nUI, **replace** the sheet's content (with `backButton`) or **promote** to a full page.\n\n**✅ Do** — replace content in place, with a back step\n```tsx\n<Bottomsheet\n  title={step === \"list\" ? \"Deliver to\" : \"Add address\"}\n  backButton={step === \"form\"}\n  onBack={() => setStep(\"list\")}\n  onClose={close}\n>\n  {step === \"list\" ? <AddressList /> : <AddressShortForm />}\n</Bottomsheet>\n```\n\n**✅ Also do** — close the sheet, then navigate to a full page\n```tsx\nonAddNew={() => { closeSheet(); navigate(\"/address/new\"); }}\n```\n\n**❌ Don't**\n```tsx\n<Bottomsheet title=\"Deliver to\">\n  <AddressList />\n  {adding && <Bottomsheet title=\"Add address\"><AddressForm /></Bottomsheet>}\n</Bottomsheet>\n```\n\n**Why.** Two scrims, two close buttons, two swipe-to-dismiss targets: users dismiss the wrong one\nand lose their input. Android back closes only the top sheet, leaving an orphan behind."
+  },
+  {
+    "id": "OVL-03",
+    "area": "overlays",
+    "title": "Multi-step tasks belong on pages, not in sheets",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** If a task has **3+ steps**, or any step can fail and need its own recovery screen,\nbuild it as a page flow (each step a page with `PageHeader usage=\"Dropdown\"` and back). A sheet may\nhold at most one *replace* step (OVL-02) — a two-step micro-flow.\n\n**Fails when (the sheet version)**\n- Progress is lost when the user taps the scrim by accident.\n- Deep links / notifications cannot land on step 3.\n- Analytics can't distinguish abandonment from accidental dismissal.\n\n**✅ Do** — Login: phone page → OTP page → back to origin.\n**❌ Don't** — Login: sheet → phone → OTP → name → email, all inside one sheet."
+  },
+  {
+    "id": "OVL-04",
+    "area": "overlays",
+    "title": "Sheets and keyboards don't mix beyond one field",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** A sheet may contain **one** short text input (e.g. a pincode or a coupon code) placed at\nthe top of the sheet. Two or more inputs → full page.\n\n**Fails when** — on a 360×640 device the keyboard takes ~280px; a 600px sheet with a form leaves the\nfocused field hidden behind the keyboard or pushes the header off-screen.\n\n**✅ Do** — pincode check in a sheet: one `InputField` + \"Check\" CTA.\n**❌ Don't** — the full address form (house no., street, landmark, pincode, city, name, phone) in a sheet."
+  },
+  {
+    "id": "OVL-05",
+    "area": "overlays",
+    "title": "A full page is for tasks with their own scroll, search or keyboard",
+    "severity": "info",
+    "reviewer": "ux",
+    "body": "**Rule.** Use a full page when the task is a destination in itself: lists that scroll, search,\nforms, comparisons, anything users might want to come back to.\n\n**Fails when** → use a sheet or inline instead\n- The page has **one** choice and **one** button — a full page for \"Pick pack size: 10 / 30 / 90\"\n  costs a navigation and a back for a two-second decision.\n- The user must see the context they came from to decide (e.g. pick a delivery slot while looking\n  at the cart total) — use a sheet that leaves the context visible.\n- It's a confirmation of a destructive action — use a `Dialog` (OVL-06).\n\n**✅ Do** — \"Apply coupon\" page: search field, scrolling list of coupons, terms per coupon.\n**❌ Don't** — \"Choose language\" page with three radio buttons and a \"Save\" button."
+  },
+  {
+    "id": "OVL-06",
+    "area": "overlays",
+    "title": "A dialog is for blocking decisions only",
+    "severity": "warn",
+    "check": "ux/dialog-acknowledge-only",
+    "reviewer": "ux",
+    "body": "**Rule.** `Dialog` interrupts. Use it only when the user **must** decide before continuing and the\ndecision has consequences: remove all items, cancel an order, leave with unsaved prescription\nupload, session expired.\n\n**Fails when**\n- It only informs (\"Coupon applied!\", \"Item added\") → `Snackbar`.\n- The single button is an acknowledgement (\"OK\", \"Got it\") → inline message or `Snackbar`.\n- It appears on page load without a user action (marketing popups) → `EventBanner` / `Sticky` inline.\n- The primary action is the destructive one *and* styled as the safe one (see ACT-05).\n\n**✅ Do**\n```tsx\n<Dialog\n  variant=\"image-2cta\"\n  heading=\"Remove all 4 items?\"\n  description=\"Your cart will be emptied. Coupons applied to it will be released.\"\n  primaryLabel=\"Keep items\"\n  secondaryLabel=\"Remove all\"\n/>\n```\n\n**❌ Don't**\n```tsx\n<Dialog variant=\"cta\" heading=\"Success!\" description=\"Item added to cart\" primaryLabel=\"OK\" />\n```"
+  },
+  {
+    "id": "OVL-07",
+    "area": "overlays",
+    "title": "Snackbar is the receipt for an action the user just took",
+    "severity": "warn",
+    "check": "ux/snackbar-error-no-action",
+    "reviewer": "ux",
+    "body": "**Rule.** `Snackbar` confirms an outcome **the user caused** (\"Added to cart\", \"Coupon applied\",\n\"Address saved\"), optionally with **one** follow-up action (\"View cart\", \"Undo\").\n\n**Fails when**\n- The error needs the user to fix something in a field → inline `helperText` on that field (FRM-02).\n- The message must be read later or contains critical info (dosage, Rx rejection) → inline card.\n- It carries two actions → you need a sheet or dialog.\n- An `Error` snackbar has no action → the user has no way to recover; add `action=\"Retry\"`.\n\n**✅ Do**\n```tsx\n<Snackbar type=\"Success\" message=\"Added to cart\" action=\"View cart\" onAction={openCart} />\n<Snackbar type=\"Error\" message=\"Couldn't reach the server\" action=\"Retry\" onAction={retry} />\n```\n\n**❌ Don't**\n```tsx\n<Snackbar type=\"Error\" message=\"Invalid OTP\" />          {/* belongs inline on the OTP field */}\n<Snackbar type=\"Default\" message=\"Your prescription was rejected by the pharmacist\" />\n```"
+  },
+  {
+    "id": "OVL-08",
+    "area": "overlays",
+    "title": "One overlay at a time, and never on page load",
+    "severity": "warn",
+    "reviewer": "ux",
+    "body": "**Rule.** A screen may show at most one of {`Dialog`, `Bottomsheet`, `Tooltip`} at any moment. Do\nnot open overlays on page load; the user must ask for them. Exception: a blocking state the user\ncannot proceed without (session expired, app update required).\n\n**❌ Don't** — Homepage opens a \"Download our app\" dialog, a Care Plan sheet and a \"New!\" tooltip\non first paint."
+  },
+  {
+    "id": "OVL-09",
+    "area": "overlays",
+    "title": "Tooltips are coachmarks, not content",
+    "severity": "warn",
+    "reviewer": "copy",
+    "body": "**Rule.** Use `Tooltip` to point once at a new or changed control (\"New: reorder in one tap\").\nIt must be dismissible (`closeIcon`) and never hold information required to finish the task.\n\n**Fails when** — It explains a price breakdown, a dosage, or an error. Those are inline content."
+  },
+  {
+    "id": "OVL-10",
+    "area": "overlays",
+    "title": "Sheet height follows content; pin it only for stable layouts",
+    "severity": "warn",
+    "check": "ux/sheet-height",
+    "reviewer": "layout",
+    "body": "**Rule.** Omit `height` so the sheet sizes to its content (128–600px). Set `height` only when the\ncontent changes while the sheet is open (e.g. loading → list) and the jump would be jarring.\nNever set `height > 600` — it is clamped, and needing it means the content belongs on a page (OVL-01).\n\n**✅ Do** `<Bottomsheet title=\"Upload prescription\">…</Bottomsheet>`\n**❌ Don't** `<Bottomsheet height={780}>…</Bottomsheet>`"
+  },
+  {
+    "id": "OVL-11",
+    "area": "overlays",
+    "title": "Dismissal must never destroy work",
+    "severity": "error",
+    "reviewer": "ux",
+    "body": "**Rule.** If a sheet or page holds user input (a typed address, a selected file), dismissing it via\nscrim, swipe or back must either **preserve** the input for next open or **confirm** with a\n`Dialog` (\"Discard this address?\"). Never silently drop it.\n\n**✅ Do** — keep the draft address in state; reopen the sheet with it filled.\n**❌ Don't** — tap outside → sheet closes → 6 typed fields lost."
+  }
+]

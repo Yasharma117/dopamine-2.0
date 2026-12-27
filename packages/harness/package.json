@@ -1,0 +1,19 @@
+{
+  "name": "ds-harness",
+  "version": "0.1.0",
+  "description": "Turn a design system into one AI agents can design with: rules with anti-patterns, end-to-end recipes, an independent quality gate, and a feedback loop that grows with the product.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "ds-harness": "./bin/ds-harness.mjs" },
+  "exports": {
+    ".": "./src/index.ts",
+    "./config": "./src/config.ts",
+    "./engine": "./src/engine/review.ts"
+  },
+  "files": ["bin", "src", "templates", "presets", "plugin", "README.md"],
+  "engines": { "node": ">=20" },
+  "dependencies": { "tsx": "^4.19.0" },
+  "peerDependencies": { "react-docgen-typescript": "^2.2.2", "playwright": ">=1.45" },
+  "peerDependenciesMeta": { "playwright": { "optional": true }, "react-docgen-typescript": { "optional": true } },
+  "keywords": ["design-system", "ai-agents", "claude-code", "storybook", "react", "design-quality"]
+}

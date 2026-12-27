@@ -1,0 +1,8 @@
+{
+  "name": "@dopamine2.0/quality",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic design-quality checks for Dopamine2.0 compositions. Findings cite decision IDs in guidelines/decisions.",
+  "type": "module",
+  "main": "./src/review.ts"
+}

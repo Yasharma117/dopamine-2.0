@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Button",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"primary\" | \"secondary\" | \"ghost\"",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "\"medium\" | \"large\"",
+        "required": false
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true
+      },
+      {
+        "name": "fullWidth",
+        "type": "boolean",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "Sheet",
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "required": true
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "Dialog",
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "primaryLabel",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "secondaryLabel",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "onPrimary",
+        "type": "() => void",
+        "required": true
+      },
+      {
+        "name": "onSecondary",
+        "type": "() => void",
+        "required": true
+      },
+      {
+        "name": "tone",
+        "type": "\"default\" | \"destructive\"",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "Toast",
+    "props": [
+      {
+        "name": "message",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "tone",
+        "type": "\"info\" | \"success\" | \"error\"",
+        "required": false
+      },
+      {
+        "name": "action",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "onAction",
+        "type": "() => void",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "TextField",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "required": true
+      },
+      {
+        "name": "type",
+        "type": "\"number\" | \"text\" | \"tel\" | \"email\"",
+        "required": false
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "helperText",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "autoComplete",
+        "type": "string",
+        "required": false
+      }
+    ]
+  }
+]

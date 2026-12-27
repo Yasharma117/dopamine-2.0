@@ -1,0 +1,5 @@
+node_modules
+storybook-static
+.ds-quality/history.jsonl
+.ds-quality/latest.json
+.ds-quality/shots
