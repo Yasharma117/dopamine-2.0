@@ -3,6 +3,8 @@
 A five-component React design system (Button, Sheet, Dialog, Toast, TextField) that AI agents can
 design with from the first commit. It is what `npx ds-harness init` produces, filled in.
 
+Built with [ds-harness](https://github.com/Yasharma117/dopamine-2.0/tree/main/packages/harness) by [Yash Sharma](https://github.com/Yasharma117).
+
 ## What's here
 | Path | What |
 |---|---|

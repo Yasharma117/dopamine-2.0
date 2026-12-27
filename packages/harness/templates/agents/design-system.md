@@ -51,3 +51,5 @@ The design system grows through the same doors every time, so nothing lands undo
 - A lesson, a rule that's wrong, a DS gap → `{{cmd.add}} feedback|gap "<title>"` (to the inbox).
   Never edit `{{content}}/decisions/` silently from a feature task; promotion is a human step.
 - `{{cmd.doctor}}` shows what is undocumented, unenforced or stale.
+
+<sub>Design-system harness: {{credit}} · MIT licence.</sub>

@@ -11,7 +11,7 @@ A private documentation platform, Storybook, token pipeline, and registry-ready 
 - `skills/` — Figma-to-spec and deterministic token audit workflow.
 - `guidelines/` — the design harness: `decisions/` (75 rules with IDs and ✅/❌ code), `recipes/`
   (6 end-to-end flows), `feedback/` (inbox + ledger). Start at [guidelines/HARNESS.md](guidelines/HARNESS.md).
-- `packages/harness/` — **ds-harness**, the framework all of this now runs on, usable by any React
+- `packages/harness/` — **ds-harness** by [Yash Sharma](https://github.com/Yasharma117), the framework all of this now runs on, usable by any React
   design system: `init`, `check`, `doctor`, `add`, `sync`, a core rule preset, a starter DS, and a
   Claude Code plugin. Dopamine is adopter #1 (`harness.config.mjs`). See
   [packages/harness/README.md](packages/harness/README.md).

@@ -13,7 +13,7 @@ import { join, relative, dirname } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { resolveConfig, type HarnessConfig, type Roles } from "../config.js";
 import { barrelExports } from "../engine/content.js";
-import { PRESETS, TEMPLATES, render, renderTemplateFile, sync, today, vars } from "../generate.js";
+import { CREDIT, PRESETS, TEMPLATES, render, renderTemplateFile, sync, today, vars } from "../generate.js";
 import { extractRegistry, walk } from "../project.js";
 
 const opt = (argv: string[], k: string) => {
@@ -74,7 +74,7 @@ export async function init(root: string, argv: string[]): Promise<number> {
   const rl = yes ? null : createInterface({ input: process.stdin, output: process.stdout });
   const ask = async (q: string, def?: string) => opt(argv, `--${q.split(" ")[0].toLowerCase()}`) ?? (rl ? (await rl.question(`${q}${def ? ` (${def})` : ""}: `)).trim() || def : def);
 
-  console.log(`ds-harness init — found ${d.names.length} components${d.components ? ` in ${d.components}` : ""}${d.tokensCss ? `, tokens in ${d.tokensCss}` : ""}${d.storybook ? ", Storybook" : ""}.\n`);
+  console.log(`${CREDIT}\n\nds-harness init — found ${d.names.length} components${d.components ? ` in ${d.components}` : ""}${d.tokensCss ? `, tokens in ${d.tokensCss}` : ""}${d.storybook ? ", Storybook" : ""}.\n`);
   const name = (await ask("Name of the design system", d.name))!;
   const product = await ask("Product it serves", name);
   const pkgName = (opt(argv, "--package") ?? (await ask("Package agents import from", d.package)))!;
@@ -163,6 +163,7 @@ export function scaffoldContent(root: string, content: string, p: ReturnType<typ
 function configSource(c: HarnessConfig): string {
   const body = JSON.stringify(c, null, 2).replace(/"([a-zA-Z_][\w]*)":/g, "$1:");
   return `// ds-harness configuration: everything the framework knows about this design system.
+// ${CREDIT} · MIT licence.
 // Rules are written against roles; \`roles\` says which of your components plays each one.
 // Every option is documented in the ds-harness README (packages/harness/README.md).
 /** @type {import("ds-harness/config").HarnessConfig} */

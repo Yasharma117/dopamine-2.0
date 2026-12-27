@@ -1,3 +1,4 @@
+// ds-harness by Yash Sharma (github.com/Yasharma117) · MIT licence.
 // ds-harness configuration: everything the framework knows about this design system.
 // Rules are written against roles; `roles` says which of your components plays each one.
 // Every option is documented in the ds-harness README (packages/harness/README.md).

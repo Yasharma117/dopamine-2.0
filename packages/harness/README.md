@@ -2,6 +2,8 @@
 
 **Make a design system something AI agents can design with, and keep it that way as the product grows.**
 
+Created by **[Yash Sharma](https://github.com/Yasharma117)** · MIT licence
+
 A component library tells an agent *what exists*. It doesn't tell it *when to use what*, what a good
 checkout looks like end to end, or that it just shipped a sheet on top of a sheet. ds-harness adds
 those three layers to any React + Storybook design system and wires them into the agent's loop:
@@ -175,3 +177,9 @@ The same engine powers the CLI. Use it from an MCP server, a docs site or a PR b
   or vendor the package.
 - **One width per run.** `measure` renders at the first configured width. Font scaling, long
   translations and RTL are not measured.
+
+## Author and licence
+
+ds-harness was designed and built by **[Yash Sharma](https://github.com/Yasharma117)**, starting from the
+design harness first built for Dopamine2.0. It is released under the [MIT licence](LICENSE): use it, change it
+and ship it, and keep the copyright notice with every copy.

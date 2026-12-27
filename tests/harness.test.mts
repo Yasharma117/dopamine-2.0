@@ -194,3 +194,20 @@ test("the Claude Code plugin is built from the templates and its hook is a no-op
   void readdirSync;
   void rmSync;
 });
+
+// ── 5. Authorship ──────────────────────────────────────────────────────────────────────────
+test("credit: the author is named in the licence, the package, the CLI, the plugin and every generated file", async () => {
+  const pkg = JSON.parse(readFileSync(join(ROOT, "packages/harness/package.json"), "utf8"));
+  assert.deepEqual(pkg.author, { name: "Yash Sharma", url: "https://github.com/Yasharma117" });
+  assert.ok(pkg.files.includes("LICENSE"));
+  assert.match(readFileSync(join(ROOT, "packages/harness/LICENSE"), "utf8"), /Copyright \(c\) 2026 Yash Sharma/);
+  assert.match(spawnSync(process.execPath, [BIN, "--version"], { encoding: "utf8" }).stdout, /Yash Sharma/);
+  assert.match(spawnSync(process.execPath, [BIN, "help"], { encoding: "utf8" }).stdout, /created by Yash Sharma/);
+  const plugin = JSON.parse(readFileSync(join(ROOT, "packages/harness/plugin/.claude-plugin/plugin.json"), "utf8"));
+  assert.equal(plugin.author.name, "Yash Sharma");
+  const p = await loadProfile(copyStarter());
+  for (const r of sync(p, { check: true })) {
+    if (r.status === "skipped-owned" || r.path.endsWith(".json")) continue; // settings.json is merged into the user's file
+    assert.match(readFileSync(join(p.root, r.path), "utf8"), /Yash Sharma/, `${r.path} carries no credit`);
+  }
+});
